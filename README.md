@@ -11,7 +11,7 @@ The product is inspired by rss.app's feed-generation surface, but the moat is bu
 
 ## Current Prototype
 
-This repository currently contains the first branded public landing prototype:
+This repository currently contains the first branded public landing prototype plus the Cloudflare Worker foundation for Wave 2:
 
 - AgentFount public beta hero and topic capture
 - Visitor Topic To Invite builder section
@@ -20,20 +20,32 @@ This repository currently contains the first branded public landing prototype:
 - RSS / JSON / NDJSON / webhook / MCP delivery section
 - invite-gated beta CTA
 - approved AgentFount brand media in `public/brand/`
+- React Router SPA shell
+- Cloudflare Worker smoke routes, scheduled handler, queue handler, and `FeedCoordinator` Durable Object placeholder
+- Wrangler config with generated Worker binding types
 
 ## Quick Start
 
 ```bash
 npm install
+npm run types:worker
 npm run verify:contracts
 npm run dev -- --port 5173
 npm run build
+npm run smoke:worker
 ```
 
 Local app:
 
 ```text
 http://127.0.0.1:5173/
+```
+
+Worker smoke app:
+
+```text
+http://127.0.0.1:8787/healthz
+http://127.0.0.1:8787/api/v1/_smoke
 ```
 
 Build note: Vite currently reports an unrelated parent-vault warning from `../../../tsconfig.json` extending `astro/tsconfigs/strict`. The local TypeScript and Vite build completes successfully.
@@ -78,6 +90,7 @@ Planned platform stack:
 - Semantic layer: Cloudflare Vectorize
 - AI: NVIDIA NIM inference and custom embedding provider abstraction
 - Browser fallback: Cloudflare Browser Rendering only after static extraction fails
+- Current foundation: Workers Static Assets plus Worker-first routes for `/healthz`, `/api/*`, `/webhooks/*`, and `/mcp/*`
 
 ## Roadmap
 
@@ -94,6 +107,7 @@ Phase 1 contract freeze is tracked in:
 - `docs/contracts/feed-output-contract.md`
 - `docs/contracts/auth-access-contract.md`
 - `docs/contracts/ai-embedding-contract.md`
+- `docs/contracts/cloudflare-worker-foundation.md`
 - `docs/contracts/validation-baseline.md`
 - `migrations/0001_initial.sql`
 
@@ -110,8 +124,11 @@ Swarm execution rules:
 Current checks run:
 
 - `npm install`
+- `npm run types:worker`
+- `npm run types:worker:check`
 - `npm run verify:contracts`
 - `npm run build`
+- `npm run smoke:worker`
 - browser verification at desktop `1440x1000`
 - browser verification at tablet `768x1024`
 - browser verification at mobile `390x844`

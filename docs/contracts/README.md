@@ -23,6 +23,7 @@ Phase 1 covers GitHub issues:
 | Feed item and delivery output contract | `docs/contracts/feed-output-contract.md` | `AF-003` |
 | Auth and access contract | `docs/contracts/auth-access-contract.md` | `AF-004` |
 | AI and embedding provider contract | `docs/contracts/ai-embedding-contract.md` | `AF-005` |
+| Cloudflare Worker foundation | `docs/contracts/cloudflare-worker-foundation.md` | `AF-006` |
 | Sample canonical feed item | `docs/contracts/samples/feed-item.json` | `AF-003` |
 | Sample JSON Feed output | `docs/contracts/samples/json-feed.json` | `AF-003` |
 | Sample NDJSON event | `docs/contracts/samples/ndjson-event.json` | `AF-003` |
@@ -41,6 +42,7 @@ Phase 2 tasks may refine implementation details, but changes to the following re
 - RSS/JSON/NDJSON/webhook/MCP output fields
 - provider interfaces or scaffold draft shape
 - required environment variables or bindings
+- Worker-first route and static asset fallback behavior
 
 ## Phase 2 Unlocks
 

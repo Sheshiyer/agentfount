@@ -1,0 +1,110 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "agentfount",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-06-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/healthz", "/api/*", "/webhooks/*", "/mcp/*"]
+  },
+  "vars": {
+    "ENVIRONMENT": "local",
+    "APP_BASE_URL": "http://127.0.0.1:8787",
+    "PUBLIC_FEED_BASE_URL": "http://127.0.0.1:8787",
+    "CLERK_JWT_AUDIENCE": "agentfount-beta",
+    "DEFAULT_EMBEDDING_MODEL": "nvidia/nv-embedqa-e5-v5",
+    "NIM_BASE_URL": "https://integrate.api.nvidia.com/v1"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "agentfount-beta",
+      "migrations_dir": "./migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "CACHE_KV"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FEED_BUCKET",
+      "bucket_name": "agentfount-feeds"
+    }
+  ],
+  "vectorize": [
+    {
+      "binding": "VECTORIZE_INDEX",
+      "index_name": "agentfount-items"
+    }
+  ],
+  "browser": {
+    "binding": "BROWSER"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "FEED_COORDINATOR",
+        "class_name": "FeedCoordinator"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1_feed_coordinator",
+      "new_sqlite_classes": ["FeedCoordinator"]
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "FEED_REFRESH_QUEUE",
+        "queue": "agentfount-feed-refresh"
+      },
+      {
+        "binding": "ITEM_ENRICHMENT_QUEUE",
+        "queue": "agentfount-item-enrichment"
+      },
+      {
+        "binding": "EMBEDDING_QUEUE",
+        "queue": "agentfount-embedding"
+      },
+      {
+        "binding": "SNAPSHOT_REBUILD_QUEUE",
+        "queue": "agentfount-snapshot-rebuild"
+      },
+      {
+        "binding": "WEBHOOK_DELIVERY_QUEUE",
+        "queue": "agentfount-webhook-delivery"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "agentfount-feed-refresh",
+        "max_batch_size": 10,
+        "max_batch_timeout": 30,
+        "max_retries": 3,
+        "dead_letter_queue": "agentfount-feed-refresh-dlq"
+      }
+    ]
+  },
+  "triggers": {
+    "crons": ["*/15 * * * *"]
+  }
+}
