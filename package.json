@@ -25,6 +25,7 @@
     "types:worker": "wrangler types",
     "types:worker:check": "wrangler types --check",
     "smoke:worker": "node scripts/smoke-worker.mjs",
+    "test:repositories": "node --test tests/repositories/*.test.ts",
     "verify:contracts": "node scripts/validate-contracts.mjs"
   },
   "dependencies": {

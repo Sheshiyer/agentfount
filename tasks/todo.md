@@ -87,7 +87,29 @@
     - [x] Fix and verify local scheduled-handler preview routing.
     - [x] Browser-preview desktop, tablet, and mobile viewport states with console/network checks.
     - [x] Document evidence and any caveats.
+  - [x] Execute Wave 2 issue `AF-022`: D1 repository layer and beta limit enforcement.
+    - [x] Add shared D1 query helpers, repository errors, JSON helpers, and ID helpers.
+    - [x] Implement typed repositories for tenants, invite codes, topics, feeds, sources, rules, items, snapshots, jobs, receipts, API keys, read tokens, webhooks, and widgets.
+    - [x] Enforce beta feed count, source count, retained item, refresh cadence, and delivery config limits at repository write boundaries.
+    - [x] Add deterministic seed helpers for local preview/tests.
+    - [x] Add repository tests against the actual D1 migration using a SQLite-backed D1 adapter.
+    - [x] Verify repository tests, contract validation, Worker types, migration parse, build, and Worker smoke.
 - [ ] Add review/results section.
+
+### Review Results - AF-022 D1 Repository Layer
+
+- Added `worker/db/*` helpers for repository errors, IDs, JSON encoding, and D1 query execution.
+- Added `worker/repositories/*` modules covering tenants, invite codes, topics, feeds, sources, rules, items, snapshots, jobs, receipts, API keys/read tokens, webhooks, widgets, and deterministic seeds.
+- Added `tests/repositories/repositories.test.ts`, which executes `migrations/0001_initial.sql` against Node SQLite and verifies repositories through a D1-style adapter.
+- Added `npm run test:repositories`.
+- Beta limits are enforced at write boundaries for feeds per tenant, sources per feed, retained active items per feed, refresh cadence, and delivery configs per feed.
+- Validation passed:
+  - `npm run test:repositories`
+  - `npm run verify:contracts`
+  - `npm run types:worker:check`
+  - `sqlite3 :memory: < migrations/0001_initial.sql`
+  - `npm run build`
+  - `AGENTFOUNT_SMOKE_PORT=8792 npm run smoke:worker`
 
 ### Review Results - 2026-06-05 Local Preview And Config Test
 
