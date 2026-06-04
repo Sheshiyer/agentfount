@@ -88,6 +88,7 @@ Evidence:
 - `npm run verify:contracts` passed.
 - `sqlite3 :memory: < migrations/0001_initial.sql` passed.
 - `npm run build` passed with the known unrelated parent-vault Astro tsconfig warning.
+- GitHub issues `AF-001` through `AF-005` are closed as completed.
 
 ### Wave 2 - Parallel build lanes
 

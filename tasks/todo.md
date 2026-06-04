@@ -66,7 +66,7 @@
   - [x] Add AI/NVIDIA NIM provider, scaffold draft, embedding, Vectorize, and semantic rule contract.
   - [x] Add repeatable contract validation script.
   - [x] Verify `npm run verify:contracts`, SQLite migration parse, and `npm run build`.
-  - [ ] Commit, push, and close GitHub Phase 1 issues.
+  - [x] Commit, push, and close GitHub Phase 1 issues.
 - [ ] Lock MVP scope after user review.
 - [ ] Scaffold application.
 - [ ] Implement ingestion, enrichment, retrieval, RSS/API/MCP-style delivery, dashboard, and embeds.
@@ -325,3 +325,4 @@ Based on current public rss.app help material:
 - The issue map is also persisted locally in `docs/roadmap/github-issue-plan.md`.
 - Phase 1 contract freeze completed locally. New contract artifacts live under `docs/contracts/`, with initial D1 migration at `migrations/0001_initial.sql` and validation script `scripts/validate-contracts.mjs`.
 - Phase 1 validation evidence: `npm run verify:contracts` passed; `sqlite3 :memory: < migrations/0001_initial.sql` passed; `npm run build` passed with the known unrelated parent-vault Astro tsconfig warning.
+- Phase 1 GitHub closeout: `AF-001` through `AF-005` closed as completed. `AF-000` also closed because the repo and issue operating baseline is complete.
