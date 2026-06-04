@@ -1,4 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
+import { getQueueSmokePayload, handleQueueBatch } from "./queues/index.ts";
 
 const SERVICE_NAME = "agentfount";
 
@@ -7,6 +8,7 @@ const workerFirstRoutes = [
   "/__scheduled",
   "/api/v1/_smoke",
   "/api/v1/_smoke/feed-coordinator",
+  "/api/v1/_smoke/queue-jobs",
   "/webhooks/*",
   "/mcp/*",
 ] as const;
@@ -147,6 +149,10 @@ async function routeRequest(request: Request, env: Env, ctx: ExecutionContext): 
     return stub.fetch(new Request(objectUrl, { method: "GET" }));
   }
 
+  if (url.pathname === "/api/v1/_smoke/queue-jobs") {
+    return jsonResponse(getQueueSmokePayload());
+  }
+
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/webhooks/") || url.pathname.startsWith("/mcp/")) {
     return notImplemented(url.pathname);
   }
@@ -207,12 +213,14 @@ export default {
   },
   queue(batch, env, ctx): void {
     ctx.waitUntil(
-      logEvent("queue_batch_received", {
-        queue: batch.queue,
-        messageCount: batch.messages.length,
-        environment: env.ENVIRONMENT,
-      }),
+      handleQueueBatch(batch, env).then((result) =>
+        logEvent("queue_batch_processed", {
+          queue: batch.queue,
+          messageCount: batch.messages.length,
+          environment: env.ENVIRONMENT,
+          result,
+        }),
+      ),
     );
-    batch.ackAll();
   },
 } satisfies ExportedHandler<Env, unknown>;

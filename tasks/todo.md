@@ -94,6 +94,14 @@
     - [x] Add deterministic seed helpers for local preview/tests.
     - [x] Add repository tests against the actual D1 migration using a SQLite-backed D1 adapter.
     - [x] Verify repository tests, contract validation, Worker types, migration parse, build, and Worker smoke.
+  - [x] Execute Wave 2 issue `AF-023`: queue schemas, idempotency, and local queue fixtures.
+    - [x] Add versioned queue job envelope and payload validation.
+    - [x] Add idempotency key builders for refresh, extraction, enrichment, embedding, snapshot, and webhook jobs.
+    - [x] Add retryable, terminal, duplicate, and operator-action-required failure classification.
+    - [x] Add deterministic queue fixture helpers.
+    - [x] Wire Worker queue handler to validate, persist, ack, or retry messages.
+    - [x] Add queue smoke route and update Worker smoke script.
+    - [x] Add queue tests for schema validation, idempotency, failure classification, duplicate handling, poison messages, and missing-feed operator cases.
 - [ ] Add review/results section.
 
 ### Review Results - AF-022 D1 Repository Layer
@@ -110,6 +118,22 @@
   - `sqlite3 :memory: < migrations/0001_initial.sql`
   - `npm run build`
   - `AGENTFOUNT_SMOKE_PORT=8792 npm run smoke:worker`
+
+### Review Results - AF-023 Queue Job Runtime
+
+- Added `worker/queues/*` modules for schema validation, idempotency keys, failure classification, fixtures, smoke payloads, and batch handling.
+- Updated `worker/index.ts` so the queue handler validates and persists accepted jobs, acks malformed poison messages, acks duplicate idempotency messages, and retries only retryable failures.
+- Added `/api/v1/_smoke/queue-jobs` and updated `scripts/smoke-worker.mjs` to check it.
+- Added `tests/queues/queue-jobs.test.ts` plus shared `tests/support/sqlite-d1.ts` for migration-backed D1 tests.
+- Added `npm run test:queues`.
+- Validation passed:
+  - `npm run test:queues`
+  - `npm run test:repositories`
+  - `npm run verify:contracts`
+  - `npm run types:worker:check`
+  - `sqlite3 :memory: < migrations/0001_initial.sql`
+  - `npm run build`
+  - `AGENTFOUNT_SMOKE_PORT=8793 npm run smoke:worker`
 
 ### Review Results - 2026-06-05 Local Preview And Config Test
 
