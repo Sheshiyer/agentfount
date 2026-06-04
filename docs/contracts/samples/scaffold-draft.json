@@ -1,0 +1,53 @@
+{
+  "draft_id": "draft_01J2GPU0001",
+  "intent": "GPU infrastructure watchlist",
+  "purpose": "agent_monitoring",
+  "feed": {
+    "name": "GPU Infrastructure Watchlist",
+    "slug": "gpu-infra",
+    "description": "Agent-ready updates about GPU infrastructure, inference servers, CUDA, HBM, and cluster networking.",
+    "refresh_cadence_minutes": 15,
+    "visibility": "public"
+  },
+  "sources": [
+    {
+      "title": "NVIDIA Technical Blog",
+      "url": "https://developer.nvidia.com/blog/feed",
+      "source_type": "native_rss",
+      "reason": "Primary source for GPU infrastructure and inference architecture updates.",
+      "confidence": 0.96
+    },
+    {
+      "title": "ServeTheHome",
+      "url": "https://www.servethehome.com/feed/",
+      "source_type": "native_rss",
+      "reason": "Frequent server, accelerator, and data-center hardware coverage.",
+      "confidence": 0.88
+    }
+  ],
+  "rules": [
+    {
+      "rule_type": "semantic",
+      "mode": "include",
+      "value": "GPU cluster infrastructure, inference servers, CUDA, HBM, networking, data-center accelerators",
+      "threshold": 0.72
+    },
+    {
+      "rule_type": "keyword",
+      "mode": "exclude",
+      "value": "gaming GPU stock price rumor"
+    }
+  ],
+  "delivery_profiles": ["rss", "json", "ndjson", "webhook", "mcp"],
+  "approval_boundary": {
+    "external_refresh_jobs_allowed": false,
+    "requires_invite": true,
+    "requires_user_approval": true
+  },
+  "model_receipt": {
+    "provider": "mock",
+    "model": "scaffold-fixture-v1",
+    "prompt_version": "scaffold-v1",
+    "created_at": "2026-06-04T10:00:00.000Z"
+  }
+}

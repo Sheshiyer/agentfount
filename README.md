@@ -25,6 +25,7 @@ This repository currently contains the first branded public landing prototype:
 
 ```bash
 npm install
+npm run verify:contracts
 npm run dev -- --port 5173
 npm run build
 ```
@@ -85,6 +86,17 @@ The persistent execution plan is tracked in:
 - `docs/roadmap/github-issue-plan.md`
 - GitHub issues in `Sheshiyer/agentfount`
 
+Phase 1 contract freeze is tracked in:
+
+- `docs/contracts/README.md`
+- `docs/contracts/routes-and-api.md`
+- `docs/contracts/d1-schema-and-repositories.md`
+- `docs/contracts/feed-output-contract.md`
+- `docs/contracts/auth-access-contract.md`
+- `docs/contracts/ai-embedding-contract.md`
+- `docs/contracts/validation-baseline.md`
+- `migrations/0001_initial.sql`
+
 Swarm execution rules:
 
 - one issue -> one owner -> one branch/worktree
@@ -98,6 +110,7 @@ Swarm execution rules:
 Current checks run:
 
 - `npm install`
+- `npm run verify:contracts`
 - `npm run build`
 - browser verification at desktop `1440x1000`
 - browser verification at tablet `768x1024`

@@ -1,0 +1,22 @@
+{
+  "id": "item_01J2GPUINFRA0001",
+  "tenant_id": "ten_01J2BETA0001",
+  "feed_id": "feed_01J2GPU0001",
+  "source_id": "src_01J2NVIDIA0001",
+  "canonical_url": "https://developer.nvidia.com/blog/example-gpu-inference-update",
+  "source_url": "https://developer.nvidia.com/blog/feed",
+  "title": "New GPU inference server reference architecture published",
+  "summary": "NVIDIA published a reference architecture for inference servers using current data-center GPUs.",
+  "content_excerpt": "The architecture describes GPU, networking, memory, and deployment considerations for production inference clusters.",
+  "author": "NVIDIA Technical Blog",
+  "image_url": "https://developer.nvidia.com/example.jpg",
+  "published_at": "2026-06-04T10:00:00.000Z",
+  "fetched_at": "2026-06-04T10:15:00.000Z",
+  "hash": "sha256:7f3a9c2e4b0d9a1f",
+  "status": "active",
+  "extraction_method": "rss",
+  "extraction_confidence": 0.98,
+  "relevance_score": 0.91,
+  "tags": ["gpu", "inference", "infrastructure"],
+  "receipt_id": "rcpt_01J2GPU0001"
+}

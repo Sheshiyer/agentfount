@@ -1,0 +1,36 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "GPU Infrastructure Watchlist",
+  "home_page_url": "https://agentfount.space/f/gpu-infra",
+  "feed_url": "https://agentfount.space/f/gpu-infra/feed.json",
+  "description": "Agent-ready updates about GPU infrastructure, inference servers, CUDA, HBM, and cluster networking.",
+  "_agentfount": {
+    "feed_id": "feed_01J2GPU0001",
+    "visibility": "public",
+    "generated_at": "2026-06-04T10:20:00.000Z",
+    "snapshot_id": "snap_01J2GPUJSON001",
+    "receipt_id": "rcpt_01J2GPU0001"
+  },
+  "items": [
+    {
+      "id": "item_01J2GPUINFRA0001",
+      "url": "https://developer.nvidia.com/blog/example-gpu-inference-update",
+      "title": "New GPU inference server reference architecture published",
+      "content_text": "The architecture describes GPU, networking, memory, and deployment considerations for production inference clusters.",
+      "summary": "NVIDIA published a reference architecture for inference servers using current data-center GPUs.",
+      "date_published": "2026-06-04T10:00:00.000Z",
+      "date_modified": "2026-06-04T10:15:00.000Z",
+      "authors": [{ "name": "NVIDIA Technical Blog" }],
+      "image": "https://developer.nvidia.com/example.jpg",
+      "tags": ["gpu", "inference", "infrastructure"],
+      "_agentfount": {
+        "source_id": "src_01J2NVIDIA0001",
+        "canonical_hash": "sha256:7f3a9c2e4b0d9a1f",
+        "extraction_method": "rss",
+        "extraction_confidence": 0.98,
+        "relevance_score": 0.91,
+        "receipt_id": "rcpt_01J2GPU0001"
+      }
+    }
+  ]
+}

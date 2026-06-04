@@ -20,7 +20,8 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "verify:contracts": "node scripts/validate-contracts.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.23.24",

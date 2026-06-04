@@ -1,0 +1,20 @@
+{
+  "event_id": "evt_01J2GPU0001",
+  "event_type": "item.created",
+  "cursor": "rc_feed_01J2GPU0001_0000000001_evt_01J2GPU0001",
+  "feed_id": "feed_01J2GPU0001",
+  "item_id": "item_01J2GPUINFRA0001",
+  "occurred_at": "2026-06-04T10:20:00.000Z",
+  "item": {
+    "id": "item_01J2GPUINFRA0001",
+    "title": "New GPU inference server reference architecture published",
+    "url": "https://developer.nvidia.com/blog/example-gpu-inference-update",
+    "summary": "NVIDIA published a reference architecture for inference servers using current data-center GPUs."
+  },
+  "receipt": {
+    "receipt_id": "rcpt_01J2GPU0001",
+    "source_verified": true,
+    "signature_valid": true,
+    "contract_verified": true
+  }
+}

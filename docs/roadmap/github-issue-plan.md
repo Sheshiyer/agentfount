@@ -72,6 +72,23 @@ Focus: repository, README, issue system, and labels.
 
 Focus: app routes, data schema, API contracts, output schemas, env contract, validation baseline.
 
+Completion status: complete on 2026-06-04.
+
+Evidence:
+
+- `docs/contracts/README.md`
+- `docs/contracts/routes-and-api.md`
+- `docs/contracts/d1-schema-and-repositories.md`
+- `docs/contracts/feed-output-contract.md`
+- `docs/contracts/auth-access-contract.md`
+- `docs/contracts/ai-embedding-contract.md`
+- `docs/contracts/validation-baseline.md`
+- `migrations/0001_initial.sql`
+- `docs/contracts/samples/*.json`
+- `npm run verify:contracts` passed.
+- `sqlite3 :memory: < migrations/0001_initial.sql` passed.
+- `npm run build` passed with the known unrelated parent-vault Astro tsconfig warning.
+
 ### Wave 2 - Parallel build lanes
 
 Focus: UI, backend, AI, delivery, and auth swarms on isolated branches/worktrees.
