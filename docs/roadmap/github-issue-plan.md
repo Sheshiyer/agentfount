@@ -109,6 +109,33 @@ Focus: security, observability, rate limits, docs, beta launch operations, and g
 | AF-018 | Add observability, receipts, logs, and beta admin operations | p3 | w4 | ops | Cloud/backend | AF-013, AF-014, AF-017 |
 | AF-019 | Build launch/business system: positioning, invite ops, beta funnel, docs | p3 | w4 | business | Growth/ops | AF-000, AF-007 |
 
+## Created GitHub Issues
+
+Repository: `https://github.com/Sheshiyer/agentfount`
+
+| Task ID | Issue |
+| --- | --- |
+| AF-000 | https://github.com/Sheshiyer/agentfount/issues/1 |
+| AF-001 | https://github.com/Sheshiyer/agentfount/issues/2 |
+| AF-002 | https://github.com/Sheshiyer/agentfount/issues/3 |
+| AF-003 | https://github.com/Sheshiyer/agentfount/issues/4 |
+| AF-004 | https://github.com/Sheshiyer/agentfount/issues/5 |
+| AF-005 | https://github.com/Sheshiyer/agentfount/issues/6 |
+| AF-006 | https://github.com/Sheshiyer/agentfount/issues/7 |
+| AF-007 | https://github.com/Sheshiyer/agentfount/issues/8 |
+| AF-008 | https://github.com/Sheshiyer/agentfount/issues/9 |
+| AF-009 | https://github.com/Sheshiyer/agentfount/issues/10 |
+| AF-010 | https://github.com/Sheshiyer/agentfount/issues/11 |
+| AF-011 | https://github.com/Sheshiyer/agentfount/issues/12 |
+| AF-012 | https://github.com/Sheshiyer/agentfount/issues/13 |
+| AF-013 | https://github.com/Sheshiyer/agentfount/issues/14 |
+| AF-014 | https://github.com/Sheshiyer/agentfount/issues/15 |
+| AF-015 | https://github.com/Sheshiyer/agentfount/issues/16 |
+| AF-016 | https://github.com/Sheshiyer/agentfount/issues/17 |
+| AF-017 | https://github.com/Sheshiyer/agentfount/issues/18 |
+| AF-018 | https://github.com/Sheshiyer/agentfount/issues/19 |
+| AF-019 | https://github.com/Sheshiyer/agentfount/issues/20 |
+
 ## Shared File Lock Zones
 
 These files should be changed by only one issue owner at a time:

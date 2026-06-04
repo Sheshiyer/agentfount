@@ -49,14 +49,14 @@
   - [x] Implement AgentFount public beta hero, builder, topology, receipt, delivery, and invite sections.
   - [x] Install dependencies and verify build.
   - [x] Run local browser verification.
-- [ ] Create GitHub repository and persist the platform plan as GitHub issues.
+- [x] Create GitHub repository and persist the platform plan as GitHub issues.
   - [x] Verify this folder is not already its own GitHub repo.
   - [x] Confirm parent repo remote points to unrelated `Sheshiyer/iverif-wiki`.
   - [x] Read requested README, Swarm Architect, and GitHub Next Wave Orchestrator skills.
   - [x] Add repo README, `.gitignore`, README generator config, and GitHub issue roadmap.
-  - [ ] Initialize local repo and push `Sheshiyer/agentfount`.
-  - [ ] Create labels and GitHub issues from the roadmap.
-  - [ ] Document repo and issue results.
+  - [x] Initialize local repo and push `Sheshiyer/agentfount`.
+  - [x] Create labels and GitHub issues from the roadmap.
+  - [x] Document repo and issue results.
 - [ ] Lock MVP scope after user review.
 - [ ] Scaffold application.
 - [ ] Implement ingestion, enrichment, retrieval, RSS/API/MCP-style delivery, dashboard, and embeds.
@@ -310,3 +310,6 @@ Based on current public rss.app help material:
 - Copied approved AgentFount brand media into `public/brand/` and removed stale Asme recreation sections.
 - Verification: `npm install` completed with 0 vulnerabilities. `npm run build` passes; Vite still reports the unrelated parent-vault warning from `../../../tsconfig.json` extending `astro/tsconfigs/strict`.
 - Browser verification: local Vite app at `http://127.0.0.1:5173/`; desktop 1440 x 1000, tablet 768 x 1024, and mobile 390 x 844 checked with 0 browser console errors/warnings and no horizontal overflow.
+- GitHub repo created and pushed: `https://github.com/Sheshiyer/agentfount`.
+- GitHub issue system created with phase/wave/swarm/status/agent labels and 20 execution issues: `AF-000` through `AF-019`, issue numbers `#1` through `#20`.
+- The issue map is also persisted locally in `docs/roadmap/github-issue-plan.md`.
