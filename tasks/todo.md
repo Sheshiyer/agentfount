@@ -81,7 +81,29 @@
 - [ ] Scaffold application.
 - [ ] Implement ingestion, enrichment, retrieval, RSS/API/MCP-style delivery, dashboard, and embeds.
 - [ ] Verify with tests, local runtime checks, and browser checks.
+  - [x] Run local preview/config validation for AF-006 Worker foundation on 2026-06-05.
+    - [x] Verify generated Worker types, contracts, build, smoke script, deploy dry-run, startup profile, and D1 migration parse.
+    - [x] Start local Worker/Vite preview server and test API/Worker/SPA/reserved routes.
+    - [x] Fix and verify local scheduled-handler preview routing.
+    - [x] Browser-preview desktop, tablet, and mobile viewport states with console/network checks.
+    - [x] Document evidence and any caveats.
 - [ ] Add review/results section.
+
+### Review Results - 2026-06-05 Local Preview And Config Test
+
+- Preview server is running at `http://127.0.0.1:8787/` with the Cloudflare Vite runtime.
+- `npm run types:worker:check` passed with `worker-configuration.d.ts` up to date.
+- `npm run verify:contracts` passed: 13 files, 21 tables, 5 JSON samples.
+- `sqlite3 :memory: < migrations/0001_initial.sql` passed.
+- `npm run build` passed. The known parent-vault `astro/tsconfigs/strict` warning remains, but the local TypeScript and Cloudflare Vite builds complete.
+- `npm run smoke:worker` passed for `/healthz`, `/api/v1/_smoke`, `/api/v1/_smoke/feed-coordinator`, and `/`.
+- Live route tests passed for `/healthz`, `/api/v1/_smoke`, `/api/v1/_smoke/feed-coordinator`, reserved `/api/v1/feeds`, `/webhooks/clerk`, `/mcp/resources`, `/`, `/invite`, and `/brand/hero-atmosphere.png`.
+- Scheduled preview routing initially fell through to static assets; fixed by adding `/__scheduled` to Worker-first routing and implementing a scheduled smoke endpoint that records `scheduled_tick`.
+- `GET /__scheduled?cron=*/15%20*%20*%20*%20*` now returns JSON `ok: true` on both the Vite preview runtime and `wrangler dev --test-scheduled`.
+- Browser preview passed at 1440x1000, 768x1024, and 390x844. Console result: 0 errors, 0 warnings. Network result: no failed non-static requests. Invite navigation to `/#invite` works.
+- `npx wrangler deploy --dry-run` passed and listed D1, KV, R2, Queue, Vectorize, Browser Run, Durable Object, Assets, and env var bindings.
+- `npx wrangler check startup` passed. It is an alpha command and generates a local CPU profile that was removed after verification.
+- Caveat: Cloudflare reports Vectorize Index bindings are not supported in local development unless configured with `remote: true`; this is expected and does not block AF-006 smoke routes because the Worker does not call Vectorize yet.
 
 ### Review Results - AF-006 Cloudflare Worker Foundation
 

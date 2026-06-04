@@ -90,7 +90,7 @@ Planned platform stack:
 - Semantic layer: Cloudflare Vectorize
 - AI: NVIDIA NIM inference and custom embedding provider abstraction
 - Browser fallback: Cloudflare Browser Rendering only after static extraction fails
-- Current foundation: Workers Static Assets plus Worker-first routes for `/healthz`, `/api/*`, `/webhooks/*`, and `/mcp/*`
+- Current foundation: Workers Static Assets plus Worker-first routes for `/healthz`, `/__scheduled`, `/api/*`, `/webhooks/*`, and `/mcp/*`
 
 ## Roadmap
 

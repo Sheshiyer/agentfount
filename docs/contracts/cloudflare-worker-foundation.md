@@ -9,7 +9,7 @@ AgentFount uses a single Cloudflare Worker deployment unit for the React SPA she
 - Worker entry: `worker/index.ts`
 - SPA entry: `src/App.tsx`
 - Static assets: Vite client build, served through Workers Static Assets
-- Worker-first routes: `/healthz`, `/api/*`, `/webhooks/*`, `/mcp/*`
+- Worker-first routes: `/healthz`, `/__scheduled`, `/api/*`, `/webhooks/*`, `/mcp/*`
 - Asset fallback: all other paths fall back to the React Router SPA shell
 - Compatibility date: `2026-06-04`
 - Compatibility flags: `nodejs_compat`
@@ -59,6 +59,7 @@ npx wrangler secret put WEBHOOK_SIGNING_SECRET_ROOT
 ## Smoke Routes
 
 - `GET /healthz`: liveness response
+- `GET /__scheduled`: local/manual scheduled-handler smoke endpoint that records the same `scheduled_tick` event as the exported cron handler
 - `GET /api/v1/_smoke`: route, var, and binding presence response
 - `GET /api/v1/_smoke/feed-coordinator`: Durable Object binding smoke response
 

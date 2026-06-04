@@ -4,6 +4,7 @@ const SERVICE_NAME = "agentfount";
 
 const workerFirstRoutes = [
   "/healthz",
+  "/__scheduled",
   "/api/v1/_smoke",
   "/api/v1/_smoke/feed-coordinator",
   "/webhooks/*",
@@ -97,6 +98,16 @@ function logEvent(event: string, details: Record<string, unknown>): Promise<void
   return Promise.resolve();
 }
 
+function recordScheduledTick(cron: string, scheduledTime: number, env: Env, ctx: ExecutionContext): void {
+  ctx.waitUntil(
+    logEvent("scheduled_tick", {
+      cron,
+      scheduledTime,
+      environment: env.ENVIRONMENT,
+    }),
+  );
+}
+
 async function routeRequest(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const url = new URL(request.url);
 
@@ -106,6 +117,21 @@ async function routeRequest(request: Request, env: Env, ctx: ExecutionContext): 
       service: SERVICE_NAME,
       environment: env.ENVIRONMENT,
       timestamp: new Date().toISOString(),
+    });
+  }
+
+  if (url.pathname === "/__scheduled") {
+    const cron = url.searchParams.get("cron") ?? "manual";
+    const scheduledTime = Date.now();
+    recordScheduledTick(cron, scheduledTime, env, ctx);
+
+    return jsonResponse({
+      ok: true,
+      service: SERVICE_NAME,
+      environment: env.ENVIRONMENT,
+      scheduled: true,
+      cron,
+      scheduledTime,
     });
   }
 
@@ -177,13 +203,7 @@ export default {
     }
   },
   scheduled(controller, env, ctx): void {
-    ctx.waitUntil(
-      logEvent("scheduled_tick", {
-        cron: controller.cron,
-        scheduledTime: controller.scheduledTime,
-        environment: env.ENVIRONMENT,
-      }),
-    );
+    recordScheduledTick(controller.cron, controller.scheduledTime, env, ctx);
   },
   queue(batch, env, ctx): void {
     ctx.waitUntil(
