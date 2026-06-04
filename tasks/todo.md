@@ -67,11 +67,27 @@
   - [x] Add repeatable contract validation script.
   - [x] Verify `npm run verify:contracts`, SQLite migration parse, and `npm run build`.
   - [x] Commit, push, and close GitHub Phase 1 issues.
+- [x] Execute `AF-020`: MVP beta readiness scorecard and release gate.
+  - [x] Mark GitHub issue #22 as in progress.
+  - [x] Review Phase 1 contracts and the current issue plan.
+  - [x] Define the first beta path from visitor topic input through invite activation, feed build, feed preview, and machine delivery outputs.
+  - [x] Classify launch-blocking, beta-hardening, and later gates.
+  - [x] Assign exactly one owner issue to each launch-blocking gate.
+  - [x] Add release evidence checklist for browser, API, queue/scheduled, auth/privacy, feed output, AI/embedding, and deployment proof.
+  - [x] Link the new `AF-020` through `AF-034` GitHub issues in the roadmap.
 - [ ] Lock MVP scope after user review.
 - [ ] Scaffold application.
 - [ ] Implement ingestion, enrichment, retrieval, RSS/API/MCP-style delivery, dashboard, and embeds.
 - [ ] Verify with tests, local runtime checks, and browser checks.
 - [ ] Add review/results section.
+
+### Review Results - AF-020 MVP Beta Readiness Scorecard
+
+- Added `docs/roadmap/mvp-beta-readiness-scorecard.md` as the release gate for the first public beta loop.
+- Updated `docs/roadmap/github-issue-plan.md` with `AF-020` through `AF-034` and links to GitHub issues #22 through #36.
+- Reviewer pass covered `docs/contracts/README.md`, `docs/contracts/routes-and-api.md`, `docs/contracts/d1-schema-and-repositories.md`, `docs/contracts/feed-output-contract.md`, `docs/contracts/auth-access-contract.md`, `docs/contracts/ai-embedding-contract.md`, `docs/contracts/validation-baseline.md`, and `docs/roadmap/github-issue-plan.md`.
+- Launch-blocking rows in the scorecard each have one owner issue, with supporting issues separated from owner responsibility.
+- First implementation wave after AF-020 is GitHub issue #23 `AF-021`, #24 `AF-022`, #25 `AF-023`, and #27 `AF-025`.
 
 ### Product Thesis
 Build a public beta SaaS inspired by rss.app, but differentiated around agent-ready information delivery:
