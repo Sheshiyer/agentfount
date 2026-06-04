@@ -53,14 +53,16 @@ try {
   const health = await waitForRoute("/healthz");
   const smoke = await waitForRoute("/api/v1/_smoke");
   const durableObject = await waitForRoute("/api/v1/_smoke/feed-coordinator");
+  const queueJobs = await waitForRoute("/api/v1/_smoke/queue-jobs");
   const appShell = await waitForRoute("/");
 
   const healthJson = await health.json();
   const smokeJson = await smoke.json();
   const durableObjectJson = await durableObject.json();
+  const queueJobsJson = await queueJobs.json();
   const appHtml = await appShell.text();
 
-  if (healthJson.ok !== true || smokeJson.ok !== true || durableObjectJson.ok !== true) {
+  if (healthJson.ok !== true || smokeJson.ok !== true || durableObjectJson.ok !== true || queueJobsJson.ok !== true) {
     throw new Error("Smoke JSON did not return ok=true");
   }
 
@@ -73,7 +75,7 @@ try {
       {
         ok: true,
         origin,
-        checked: ["/healthz", "/api/v1/_smoke", "/api/v1/_smoke/feed-coordinator", "/"],
+        checked: ["/healthz", "/api/v1/_smoke", "/api/v1/_smoke/feed-coordinator", "/api/v1/_smoke/queue-jobs", "/"],
       },
       null,
       2,
