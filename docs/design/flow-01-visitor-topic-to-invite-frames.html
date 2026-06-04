@@ -1,0 +1,1316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentFount Flow 01 - Visitor Topic To Invite Frames</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --ink-950: #050812;
+      --ink-900: #080B12;
+      --ink-850: #0B111C;
+      --ink-800: #111827;
+      --ink-700: #172033;
+      --white: #F8FAFC;
+      --slate-500: #64748B;
+      --slate-400: #94A3B8;
+      --cyan: #22D3EE;
+      --blue: #3B82F6;
+      --amber: #F59E0B;
+      --green: #10B981;
+      --rose: #E11D48;
+      --line: rgba(148, 163, 184, 0.18);
+      --line-strong: rgba(148, 163, 184, 0.30);
+      --signal-line: rgba(34, 211, 238, 0.48);
+      --panel: rgba(17, 24, 39, 0.72);
+      --panel-strong: rgba(23, 32, 51, 0.82);
+      --mono: "IBM Plex Mono", "SF Mono", Consolas, Monaco, monospace;
+      --sans: "IBM Plex Sans", "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 2860px;
+      background:
+        linear-gradient(rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.025) 1px, transparent 1px),
+        linear-gradient(180deg, #050812 0%, #07101b 48%, #050812 100%);
+      background-size: 48px 48px, 48px 48px, 100% 100%;
+      color: var(--white);
+      font-family: var(--sans);
+      letter-spacing: 0;
+    }
+
+    .board {
+      width: 2860px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+
+    .board-head {
+      display: grid;
+      grid-template-columns: 1fr 680px;
+      gap: 32px;
+      align-items: end;
+      padding: 28px 0 24px;
+      border-bottom: 1px solid var(--line-strong);
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mark {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid var(--signal-line);
+      background:
+        radial-gradient(circle at 50% 17%, var(--white) 0 3px, transparent 4px),
+        linear-gradient(180deg, rgba(34, 211, 238, 0.12), rgba(5, 8, 18, 0.86));
+      box-shadow: inset 0 1px 0 rgba(248, 250, 252, 0.08);
+    }
+
+    .mark:before,
+    .mark:after,
+    .mark span,
+    .mini-mark:before,
+    .mini-mark:after,
+    .mini-mark span {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--cyan), #178daf);
+    }
+
+    .mark:before { left: 23px; top: 19px; width: 3px; height: 24px; }
+    .mark:after { left: 14px; top: 24px; width: 3px; height: 20px; transform: rotate(24deg); }
+    .mark span { right: 14px; top: 24px; width: 3px; height: 20px; transform: rotate(-24deg); }
+
+    h1 {
+      margin: 0;
+      font-size: 44px;
+      line-height: 1;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      max-width: 76ch;
+      color: rgba(248, 250, 252, 0.68);
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .meta {
+      min-height: 72px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(11, 17, 28, 0.72);
+    }
+
+    .meta span {
+      display: block;
+      color: rgba(248, 250, 252, 0.42);
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .meta strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: 390px 768px 1440px;
+      gap: 28px;
+      padding: 0 0 14px 180px;
+      color: rgba(248, 250, 252, 0.44);
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 152px 390px 768px 1440px;
+      gap: 28px;
+      align-items: start;
+      padding: 28px 0 44px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .state-note {
+      position: sticky;
+      top: 20px;
+      min-height: 172px;
+      padding: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      background: rgba(5, 8, 18, 0.72);
+    }
+
+    .state-note .index {
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .state-note h2 {
+      margin: 12px 0 8px;
+      font-size: 18px;
+      line-height: 1.12;
+      font-weight: 500;
+    }
+
+    .state-note p {
+      margin: 0;
+      color: rgba(248, 250, 252, 0.58);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .frame-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: rgba(248, 250, 252, 0.42);
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .frame {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 74% 22%, rgba(34, 211, 238, 0.13), transparent 30%),
+        linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.026) 1px, transparent 1px),
+        linear-gradient(180deg, #07101b, #050812);
+      background-size: 100% 100%, 32px 32px, 32px 32px, 100% 100%;
+      box-shadow: inset 0 1px 0 rgba(248, 250, 252, 0.06), 0 28px 80px rgba(0, 0, 0, 0.34);
+    }
+
+    .mobile .frame { width: 390px; height: 844px; }
+    .tablet .frame { width: 768px; height: 1024px; }
+    .desktop .frame { width: 1440px; height: 1024px; }
+
+    .frame:after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -18% -10%;
+      height: 32%;
+      background: radial-gradient(ellipse at center, rgba(34, 211, 238, 0.18), transparent 62%);
+      pointer-events: none;
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 72px;
+      padding: 0 28px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(5, 8, 18, 0.54);
+    }
+
+    .mobile .topbar {
+      min-height: 60px;
+      padding: 0 18px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-weight: 500;
+      font-size: 18px;
+    }
+
+    .mobile .brand-mini { font-size: 15px; }
+
+    .mini-mark {
+      position: relative;
+      width: 26px;
+      height: 26px;
+      flex: 0 0 auto;
+      border-radius: 8px;
+      border: 1px solid var(--signal-line);
+      background: radial-gradient(circle at 50% 17%, var(--white) 0 2px, transparent 3px);
+    }
+
+    .mini-mark:before { left: 12px; top: 10px; width: 2px; height: 13px; }
+    .mini-mark:after { left: 7px; top: 13px; width: 2px; height: 11px; transform: rotate(24deg); }
+    .mini-mark span { right: 7px; top: 13px; width: 2px; height: 11px; transform: rotate(-24deg); }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: rgba(248, 250, 252, 0.62);
+      font-size: 14px;
+    }
+
+    .mobile .nav { display: none; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tablet .top-actions .hide-tablet,
+    .mobile .top-actions .hide-mobile,
+    .mobile .desktop-only,
+    .tablet .desktop-only {
+      display: none;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 30px;
+      padding: 0 10px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 8px;
+      background: rgba(17, 24, 39, 0.62);
+      color: rgba(248, 250, 252, 0.70);
+      font-family: var(--mono);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .pill.signal { color: var(--cyan); border-color: rgba(34, 211, 238, 0.32); }
+    .pill.good { color: var(--green); border-color: rgba(16, 185, 129, 0.30); }
+    .pill.warn { color: var(--amber); border-color: rgba(245, 158, 11, 0.34); }
+    .pill.error { color: var(--rose); border-color: rgba(225, 29, 72, 0.38); }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: currentColor;
+      box-shadow: 0 0 18px currentColor;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      height: calc(100% - 72px);
+      padding: 40px;
+    }
+
+    .mobile .content {
+      height: calc(100% - 60px);
+      padding: 20px;
+    }
+
+    .tablet .content {
+      padding: 34px;
+    }
+
+    .landing-grid {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .tablet .landing-grid,
+    .mobile .landing-grid {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .tablet .landing-grid { gap: 28px; }
+    .mobile .landing-grid { gap: 18px; }
+
+    .route {
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .mobile .route { font-size: 10px; }
+
+    .headline {
+      margin: 16px 0 0;
+      max-width: 700px;
+      font-size: 62px;
+      line-height: 1.02;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .tablet .headline { font-size: 48px; max-width: 620px; }
+    .mobile .headline { font-size: 34px; line-height: 1.06; }
+
+    .lede {
+      margin: 18px 0 0;
+      max-width: 620px;
+      color: rgba(248, 250, 252, 0.68);
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .tablet .lede { font-size: 16px; }
+    .mobile .lede { font-size: 14px; line-height: 1.48; }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid rgba(34, 211, 238, 0.52);
+      border-radius: 9px;
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.95), rgba(34, 211, 238, 0.74));
+      color: #041119;
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .button.secondary {
+      background: rgba(17, 24, 39, 0.62);
+      color: var(--cyan);
+    }
+
+    .button.dark {
+      background: rgba(17, 24, 39, 0.62);
+      color: rgba(248, 250, 252, 0.74);
+      border-color: rgba(148, 163, 184, 0.22);
+    }
+
+    .button.danger {
+      background: rgba(225, 29, 72, 0.10);
+      border-color: rgba(225, 29, 72, 0.44);
+      color: #fecdd3;
+    }
+
+    .mobile .button {
+      width: 100%;
+      min-height: 44px;
+      font-size: 13px;
+    }
+
+    .builder-panel,
+    .contract-panel,
+    .auth-panel,
+    .status-panel {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.78), rgba(8, 11, 18, 0.70));
+      box-shadow: inset 0 1px 0 rgba(248, 250, 252, 0.06), 0 28px 80px rgba(0, 0, 0, 0.26);
+    }
+
+    .builder-panel { padding: 24px; }
+    .mobile .builder-panel { padding: 16px; border-radius: 14px; }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .mobile .panel-title { font-size: 15px; }
+
+    .label {
+      display: block;
+      margin: 0 0 8px;
+      color: rgba(248, 250, 252, 0.46);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      border: 1px solid rgba(34, 211, 238, 0.30);
+      border-radius: 10px;
+      background: rgba(5, 8, 18, 0.44);
+      color: var(--white);
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.5;
+      box-shadow: inset 0 1px 0 rgba(248, 250, 252, 0.04);
+    }
+
+    .input,
+    .select {
+      min-height: 44px;
+      padding: 0 13px;
+      display: flex;
+      align-items: center;
+    }
+
+    .textarea {
+      min-height: 104px;
+      padding: 13px;
+    }
+
+    .mobile .textarea { min-height: 118px; font-size: 12px; }
+
+    .helper {
+      margin-top: 7px;
+      color: rgba(248, 250, 252, 0.44);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .error-text {
+      margin-top: 7px;
+      color: #fda4af;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .tablet .form-grid,
+    .mobile .form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .feature-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .tablet .feature-strip { grid-template-columns: repeat(2, 1fr); }
+    .mobile .feature-strip { display: none; }
+
+    .feature {
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      color: rgba(248, 250, 252, 0.56);
+      font-size: 13px;
+      line-height: 1.42;
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .topology {
+      position: relative;
+      height: 100%;
+      min-height: 360px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 22px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.22), transparent 28%),
+        linear-gradient(rgba(34, 211, 238, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+        rgba(5, 8, 18, 0.54);
+      background-size: 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+    }
+
+    .mobile .topology { min-height: 220px; border-radius: 16px; }
+
+    .contract-slab {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 190px;
+      min-height: 220px;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(34, 211, 238, 0.52);
+      border-radius: 18px;
+      background: rgba(17, 24, 39, 0.78);
+      box-shadow: inset 0 1px 0 rgba(248, 250, 252, 0.10), 0 0 60px rgba(34, 211, 238, 0.14);
+      padding: 18px;
+      display: grid;
+      align-content: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .tablet .contract-slab { width: 170px; min-height: 190px; }
+    .mobile .contract-slab { width: 128px; min-height: 150px; border-radius: 14px; padding: 12px; }
+
+    .contract-slab .mini-mark {
+      margin: 0 auto;
+      width: 42px;
+      height: 42px;
+    }
+
+    .mobile .contract-slab .mini-mark {
+      width: 32px;
+      height: 32px;
+    }
+
+    .contract-slab strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .mobile .contract-slab strong { font-size: 13px; }
+
+    .contract-slab small {
+      color: rgba(248, 250, 252, 0.54);
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .source-stack,
+    .output-stack {
+      position: absolute;
+      top: 68px;
+      display: grid;
+      gap: 12px;
+      width: 210px;
+    }
+
+    .source-stack { left: 38px; }
+    .output-stack { right: 38px; }
+
+    .tablet .source-stack,
+    .tablet .output-stack {
+      top: auto;
+      bottom: 34px;
+      width: 170px;
+    }
+
+    .tablet .source-stack { left: 34px; }
+    .tablet .output-stack { right: 34px; }
+
+    .mobile .source-stack,
+    .mobile .output-stack {
+      display: none;
+    }
+
+    .map-row {
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 11px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      background: rgba(5, 8, 18, 0.66);
+      color: rgba(248, 250, 252, 0.74);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .map-line {
+      position: absolute;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0.78;
+      border-radius: 999px;
+      left: 22%;
+      right: 22%;
+    }
+
+    .map-line.a { top: 34%; }
+    .map-line.b { top: 45%; }
+    .map-line.c { top: 56%; }
+    .map-line.d { top: 67%; }
+
+    .frame-grid {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 0.84fr 1.16fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .tablet .frame-grid { grid-template-columns: 1fr; gap: 24px; }
+    .mobile .frame-grid { grid-template-columns: 1fr; gap: 16px; }
+
+    .draft-grid {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 28px;
+    }
+
+    .tablet .draft-grid,
+    .mobile .draft-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .draft-main {
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.76), rgba(8, 11, 18, 0.68));
+      padding: 18px;
+      box-shadow: inset 0 1px 0 rgba(248, 250, 252, 0.05);
+    }
+
+    .mobile .panel { padding: 14px; border-radius: 13px; }
+
+    .source-list,
+    .output-list,
+    .receipt-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .rowline {
+      min-height: 48px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 10px;
+      background: rgba(5, 8, 18, 0.32);
+    }
+
+    .rowline strong {
+      display: block;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .rowline small {
+      display: block;
+      margin-top: 3px;
+      color: rgba(248, 250, 252, 0.48);
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .mobile .rowline {
+      min-height: 44px;
+      padding: 9px 10px;
+    }
+
+    .mobile .rowline strong { font-size: 12px; }
+    .mobile .rowline small { font-size: 9px; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.08);
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .chip.bad {
+      color: #fda4af;
+      border-color: rgba(225, 29, 72, 0.32);
+      background: rgba(225, 29, 72, 0.08);
+    }
+
+    .progress {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15);
+    }
+
+    .progress i {
+      display: block;
+      width: var(--w, 50%);
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), rgba(34, 211, 238, 0.42));
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      margin-top: 18px;
+    }
+
+    .tablet .steps { grid-template-columns: repeat(3, 1fr); gap: 14px 0; }
+    .mobile .steps { grid-template-columns: 1fr; gap: 10px; }
+
+    .step {
+      position: relative;
+      min-height: 72px;
+      text-align: center;
+      color: rgba(248, 250, 252, 0.54);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .mobile .step {
+      min-height: 38px;
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 10px;
+      text-align: left;
+      align-items: center;
+    }
+
+    .step:before {
+      content: "";
+      display: block;
+      width: 20px;
+      height: 20px;
+      margin: 0 auto 8px;
+      border: 1px solid var(--cyan);
+      border-radius: 50%;
+      background: rgba(34, 211, 238, 0.12);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.18);
+    }
+
+    .mobile .step:before {
+      margin: 0;
+    }
+
+    .step.active:before {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.12);
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.16);
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .tablet .metric-row { grid-template-columns: repeat(2, 1fr); }
+    .mobile .metric-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+    .metric {
+      padding: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 13px;
+      background: rgba(5, 8, 18, 0.34);
+    }
+
+    .metric span {
+      display: block;
+      color: rgba(248, 250, 252, 0.42);
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    .mobile .metric strong { font-size: 18px; }
+
+    .auth-layout {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .tablet .auth-layout,
+    .mobile .auth-layout {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .auth-panel {
+      max-width: 560px;
+      padding: 26px;
+    }
+
+    .tablet .auth-panel,
+    .mobile .auth-panel {
+      max-width: none;
+    }
+
+    .mobile .auth-panel { padding: 18px; }
+
+    .draft-card {
+      border: 1px solid rgba(34, 211, 238, 0.30);
+      border-radius: 16px;
+      background: rgba(5, 8, 18, 0.44);
+      padding: 18px;
+    }
+
+    .mobile .draft-card { padding: 14px; }
+
+    .hidden-mobile {
+      display: block;
+    }
+
+    .mobile .hidden-mobile {
+      display: none;
+    }
+
+    .skeleton {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.14);
+    }
+
+    .skeleton:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(248, 250, 252, 0.12), transparent);
+      animation: shimmer 1.8s infinite;
+    }
+
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .skeleton:after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <header class="board-head">
+      <div class="brand">
+        <div class="mark"><span></span></div>
+        <div>
+          <h1>AgentFount Flow 01 Frames</h1>
+          <p class="subtitle">Visitor Topic To Invite, designed as true-size mobile, tablet, and desktop frames from the Figma style sheet and brand media pass.</p>
+        </div>
+      </div>
+      <div class="meta-grid">
+        <div class="meta"><span>flow</span><strong>Visitor Topic To Invite</strong></div>
+        <div class="meta"><span>frames</span><strong>7 states x 3 sizes</strong></div>
+        <div class="meta"><span>sizes</span><strong>390 / 768 / 1440</strong></div>
+        <div class="meta"><span>source</span><strong>Style sheet v1</strong></div>
+      </div>
+    </header>
+
+    <div class="columns">
+      <div>Mobile 390 x 844</div>
+      <div>Tablet 768 x 1024</div>
+      <div>Desktop 1440 x 1024</div>
+    </div>
+
+    <section id="flow-board"></section>
+  </main>
+
+  <script>
+    const states = [
+      {
+        id: "01",
+        title: "Empty Input",
+        note: "Visitor lands, sees the promise, and starts with a topic or source.",
+        route: "/",
+        status: "Public beta",
+        kind: "empty"
+      },
+      {
+        id: "02",
+        title: "Scaffold Loading",
+        note: "Topic submitted. Source discovery and draft contract generation are running.",
+        route: "/new",
+        status: "Scaffolding",
+        kind: "loading"
+      },
+      {
+        id: "03",
+        title: "Draft Ready",
+        note: "System returns a draft feed contract with sources, rules, and outputs.",
+        route: "/new",
+        status: "Draft ready",
+        kind: "draft"
+      },
+      {
+        id: "04",
+        title: "Invite Required",
+        note: "Draft is saved, but activation requires an invite and Clerk auth.",
+        route: "/invite",
+        status: "Invite required",
+        kind: "invite"
+      },
+      {
+        id: "05",
+        title: "Invite Invalid",
+        note: "Inline error state for expired, revoked, or malformed invite codes.",
+        route: "/invite",
+        status: "Invite invalid",
+        kind: "invalid"
+      },
+      {
+        id: "06",
+        title: "Auth Handoff",
+        note: "Clerk session is being created and the draft is bound to the account.",
+        route: "/sso-callback",
+        status: "Verifying",
+        kind: "auth"
+      },
+      {
+        id: "07",
+        title: "Feed Created",
+        note: "Visitor lands in the authenticated app with the first feed draft active.",
+        route: "/app/feeds/gpu-infra",
+        status: "Feed created",
+        kind: "created"
+      }
+    ];
+
+    const sizes = [
+      { key: "mobile", label: "390 x 844" },
+      { key: "tablet", label: "768 x 1024" },
+      { key: "desktop", label: "1440 x 1024" }
+    ];
+
+    function mark() {
+      return '<i class="mini-mark"><span></span></i>';
+    }
+
+    function topbar(state) {
+      const statusClass = state.kind === "invalid" ? "error" : state.kind === "invite" ? "warn" : state.kind === "created" ? "good" : "signal";
+      return `
+        <div class="topbar">
+          <div class="brand-mini">${mark()}<span>AgentFount</span></div>
+          <nav class="nav"><span>Product</span><span>Contracts</span><span>Provenance</span><span>Docs</span></nav>
+          <div class="top-actions">
+            <span class="pill ${statusClass}"><i class="dot"></i>${state.status}</span>
+            <span class="pill hide-mobile">agentfount.space</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function frame(state, size) {
+      return `
+        <div class="${size.key}">
+          <div class="frame-label"><span>${size.key}</span><span>${size.label}</span></div>
+          <div class="frame">
+            ${topbar(state)}
+            <div class="content">${content(state)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function content(state) {
+      switch (state.kind) {
+        case "empty": return emptyInput();
+        case "loading": return scaffoldLoading();
+        case "draft": return draftReady();
+        case "invite": return inviteRequired(false);
+        case "invalid": return inviteRequired(true);
+        case "auth": return authHandoff();
+        case "created": return feedCreated();
+      }
+    }
+
+    function titleBlock(route, title, lede) {
+      return `
+        <div>
+          <div class="route">${route}</div>
+          <h3 class="headline">${title}</h3>
+          <p class="lede">${lede}</p>
+        </div>
+      `;
+    }
+
+    function emptyInput() {
+      return `
+        <div class="landing-grid">
+          <div>
+            ${titleBlock("/", "Turn sources into feed contracts agents can trust.", "Describe a topic or paste a source. AgentFount drafts a signed RSS, JSON, NDJSON, webhook, and MCP-ready feed contract.")}
+            <div class="button-row"><span class="button">Start with a topic</span><span class="button secondary">Paste source URL</span></div>
+            <div class="feature-strip">
+              <div class="feature"><strong>Source to agent</strong>Websites and native RSS become stable contracts.</div>
+              <div class="feature"><strong>Signed receipts</strong>Every delivery keeps proof and replay context.</div>
+              <div class="feature"><strong>Semantic memory</strong>Embeddings filter duplicate and low-signal items.</div>
+              <div class="feature"><strong>MCP beta</strong>Agent tools and resources ship in the public beta.</div>
+            </div>
+          </div>
+          <div class="builder-panel">
+            <div class="panel-head"><div class="panel-title">AI Topic Feed Builder</div><span class="pill signal">No account yet</span></div>
+            <label class="label">Topic or monitoring job</label>
+            <div class="textarea">GPU infrastructure watchlist</div>
+            <div class="form-grid">
+              <div><label class="label">Purpose</label><div class="select">Agent monitoring</div></div>
+              <div><label class="label">Cadence</label><div class="select">Every 15 min</div></div>
+            </div>
+            <p class="helper">Drafts stay local to this session until invite activation.</p>
+            <div class="button-row"><span class="button">Draft feed contract</span><span class="button dark">View examples</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function scaffoldLoading() {
+      return `
+        <div class="frame-grid">
+          <div>
+            ${titleBlock("/new", "Building draft feed contract.", "AgentFount is discovering source candidates, proposing semantic rules, and preparing delivery outputs.")}
+            <div class="steps">
+              <div class="step">parse intent</div>
+              <div class="step active">discover sources</div>
+              <div class="step">draft rules</div>
+              <div class="step">map outputs</div>
+              <div class="step">receipt plan</div>
+            </div>
+          </div>
+          <div class="builder-panel">
+            <div class="panel-head"><div class="panel-title">Scaffold run</div><span class="pill signal"><i class="dot"></i>Running</span></div>
+            <label class="label">Intent</label>
+            <div class="input">GPU infrastructure watchlist</div>
+            <div class="panel" style="margin-top:16px;">
+              <div class="label">Source candidates</div>
+              <div class="skeleton" style="height:42px;"></div>
+              <div class="skeleton" style="height:42px; margin-top:10px; width:92%;"></div>
+              <div class="skeleton" style="height:42px; margin-top:10px; width:78%;"></div>
+            </div>
+            <div class="panel" style="margin-top:16px;">
+              <div class="label">Draft contract readiness</div>
+              <div class="progress" style="--w:58%;"><i></i></div>
+              <p class="helper">Approval boundary will appear before external refresh jobs run.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function draftReady() {
+      return `
+        <div class="draft-grid">
+          <div class="draft-main">
+            ${titleBlock("/new", "Draft feed contract ready.", "Review sources, semantic rules, and delivery outputs before activation.")}
+            <div class="metric-row">
+              <div class="metric"><span>sources</span><strong>5</strong></div>
+              <div class="metric"><span>cadence</span><strong>15m</strong></div>
+              <div class="metric"><span>confidence</span><strong>92%</strong></div>
+              <div class="metric"><span>outputs</span><strong>5</strong></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><div class="panel-title">Source candidates</div><span class="pill good">Ready</span></div>
+              <div class="source-list">
+                ${sourceRow("NVIDIA Technical Blog", "developer.nvidia.com/blog", "96%")}
+                ${sourceRow("SemiAnalysis", "semianalysis.com/feed", "92%")}
+                ${sourceRow("ServeTheHome", "servethehome.com/feed", "88%")}
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><div class="panel-title">Semantic rules</div><span class="pill signal">Draft</span></div>
+              <div class="chips"><span class="chip">GPU clusters</span><span class="chip">CUDA</span><span class="chip">HBM</span><span class="chip">inference servers</span><span class="chip bad">gaming GPUs</span><span class="chip bad">stock chatter</span></div>
+            </div>
+          </div>
+          <div class="contract-panel" style="padding:22px;">
+            <div class="panel-head"><div class="panel-title">Delivery contract</div><span class="pill warn">Invite required</span></div>
+            <div class="topology" style="height:360px; min-height:0;">
+              <div class="map-line a"></div><div class="map-line b"></div><div class="map-line c"></div><div class="map-line d"></div>
+              <div class="contract-slab">${mark()}<strong>GPU Infra Feed</strong><small>v1.3.0 draft<br>schema: FeedContract</small></div>
+              <div class="output-stack"><div class="map-row">RSS</div><div class="map-row">JSON</div><div class="map-row">NDJSON</div><div class="map-row">Webhook</div><div class="map-row">MCP</div></div>
+            </div>
+            <div class="button-row"><span class="button">Activate with invite</span><span class="button dark">Edit draft</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function inviteRequired(invalid) {
+      const title = invalid ? "Invite code needs attention." : "Activate beta access.";
+      const lede = invalid ? "That code is expired, revoked, or typed incorrectly. The draft is still saved for this browser session." : "Your draft feed contract is ready. Enter an invite code to bind it to a Clerk account and start the first refresh.";
+      return `
+        <div class="auth-layout">
+          <div>
+            ${titleBlock("/invite", title, lede)}
+            <div class="button-row"><span class="button secondary">Keep draft</span><span class="button dark">Back to builder</span></div>
+          </div>
+          <div class="auth-panel">
+            <div class="panel-head"><div class="panel-title">Invite activation</div><span class="pill ${invalid ? "error" : "warn"}">${invalid ? "Invalid" : "Required"}</span></div>
+            <label class="label">Invite code</label>
+            <div class="input">${invalid ? "SOURCE-GRID-OLD7" : "AGENT-FOUNT-9QK8"}</div>
+            ${invalid ? '<p class="error-text">This invite cannot activate beta access. Request a fresh code or retry.</p>' : '<p class="helper">Individual accounts only during beta. No billing is attached to this invite.</p>'}
+            <div class="draft-card" style="margin-top:18px;">
+              <div class="label">Saved draft</div>
+              <div class="rowline"><div><strong>GPU Infrastructure Watchlist</strong><small>5 sources, RSS/JSON/NDJSON/Webhook/MCP</small></div><span class="pill signal">Draft</span></div>
+            </div>
+            <div class="button-row">
+              <span class="button ${invalid ? "danger" : ""}">${invalid ? "Retry code" : "Continue with Clerk"}</span>
+              <span class="button dark">Clear code</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function authHandoff() {
+      return `
+        <div class="auth-layout">
+          <div>
+            ${titleBlock("/sso-callback", "Binding draft to account.", "Clerk is creating the session, validating the invite, and attaching the feed draft to your beta account.")}
+            <div class="steps">
+              <div class="step">validate invite</div>
+              <div class="step active">create session</div>
+              <div class="step">bind draft</div>
+              <div class="step">create feed</div>
+              <div class="step">open app</div>
+            </div>
+          </div>
+          <div class="status-panel" style="padding:26px;">
+            <div class="panel-head"><div class="panel-title">Authentication handoff</div><span class="pill signal"><i class="dot"></i>Verifying</span></div>
+            <div class="panel">
+              <div class="label">Session</div>
+              <div class="skeleton" style="height:44px;"></div>
+            </div>
+            <div class="panel" style="margin-top:16px;">
+              <div class="label">Draft binding</div>
+              <div class="progress" style="--w:72%;"><i></i></div>
+              <p class="helper">If the session fails, return to the saved draft instead of losing the feed plan.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function feedCreated() {
+      return `
+        <div class="draft-grid">
+          <div class="draft-main">
+            ${titleBlock("/app/feeds/gpu-infra", "Feed created. First refresh is queued.", "The draft is now an authenticated feed contract. Source discovery is approved and the first refresh job is waiting on the feed coordinator.")}
+            <div class="metric-row">
+              <div class="metric"><span>status</span><strong>Draft</strong></div>
+              <div class="metric"><span>sources</span><strong>5</strong></div>
+              <div class="metric"><span>next run</span><strong>00:42</strong></div>
+              <div class="metric"><span>outputs</span><strong>5</strong></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><div class="panel-title">Refresh run</div><span class="pill warn">Queued</span></div>
+              <div class="steps">
+                <div class="step active">queued</div>
+                <div class="step">discover</div>
+                <div class="step">extract</div>
+                <div class="step">dedupe</div>
+                <div class="step">deliver</div>
+              </div>
+            </div>
+            <div class="button-row"><span class="button">Open feed overview</span><span class="button secondary">Copy RSS when ready</span><span class="button dark">Configure MCP</span></div>
+          </div>
+          <div class="contract-panel" style="padding:22px;">
+            <div class="panel-head"><div class="panel-title">Contract endpoints</div><span class="pill good">Created</span></div>
+            <div class="output-list">
+              ${endpointRow("RSS XML", "/f/gpu-infra/rss.xml", "pending")}
+              ${endpointRow("JSON Feed", "/f/gpu-infra/feed.json", "pending")}
+              ${endpointRow("NDJSON Replay", "/f/gpu-infra/events.ndjson", "token")}
+              ${endpointRow("Webhook", "/webhooks/signed", "draft")}
+              ${endpointRow("MCP Resource", "/mcp/resources", "private")}
+            </div>
+            <div class="panel" style="margin-top:16px;">
+              <div class="panel-head"><div class="panel-title">Provenance receipt</div><span class="pill warn">Pending</span></div>
+              <p class="helper">First signed receipt appears after the initial delivery snapshot is generated.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function sourceRow(name, url, score) {
+      return `<div class="rowline"><div><strong>${name}</strong><small>${url}</small></div><span class="pill good">${score}</span></div>`;
+    }
+
+    function endpointRow(name, route, state) {
+      const cls = state === "pending" || state === "draft" ? "warn" : state === "private" || state === "token" ? "signal" : "good";
+      return `<div class="rowline"><div><strong>${name}</strong><small>${route}</small></div><span class="pill ${cls}">${state}</span></div>`;
+    }
+
+    const board = document.getElementById("flow-board");
+    board.innerHTML = states.map((state) => `
+      <article class="flow-row">
+        <aside class="state-note">
+          <div class="index">${state.id} / ${state.route}</div>
+          <h2>${state.title}</h2>
+          <p>${state.note}</p>
+        </aside>
+        ${sizes.map((size) => frame(state, size)).join("")}
+      </article>
+    `).join("");
+  </script>
+</body>
+</html>

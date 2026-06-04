@@ -1,0 +1,41 @@
+{
+  "name": "agentfount-landing",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Agent-ready feed infrastructure for RSS, JSON, NDJSON, webhooks, and MCP delivery contracts.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sheshiyer/agentfount.git"
+  },
+  "homepage": "https://agentfount.space",
+  "keywords": [
+    "agent-feeds",
+    "rss",
+    "mcp",
+    "webhooks",
+    "semantic-search",
+    "cloudflare"
+  ],
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "framer-motion": "^12.23.24",
+    "lucide-react": "^0.556.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "autoprefixer": "^10.4.22",
+    "postcss": "^8.5.6",
+    "tailwindcss": "3.4.17",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.7"
+  }
+}

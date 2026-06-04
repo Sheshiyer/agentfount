@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentFount Webapp Contact Sheet</title>
+  <style>
+    :root {
+      --ink: #080b12;
+      --ink-2: #0c111c;
+      --panel: #111827;
+      --panel-2: #152033;
+      --line: rgba(148, 163, 184, 0.22);
+      --line-strong: rgba(34, 211, 238, 0.38);
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --rose: #e11d48;
+      --white: #f8fafc;
+      --muted: #94a3b8;
+      --slate: #64748b;
+      --shadow: rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(34, 211, 238, 0.12), transparent 34rem),
+        radial-gradient(circle at 80% 12%, rgba(59, 130, 246, 0.12), transparent 42rem),
+        linear-gradient(180deg, #050812 0%, #080b12 38%, #0a0f19 100%);
+      color: var(--white);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    .sheet {
+      width: 1760px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+
+    .sheet-head {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: end;
+      padding: 28px 28px 30px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(8, 11, 18, 0.76);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.32);
+      margin-bottom: 24px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .mark {
+      width: 54px;
+      height: 54px;
+      position: relative;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.8), rgba(8, 11, 18, 0.85));
+      border: 1px solid var(--line-strong);
+    }
+
+    .mark:before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 21px;
+      width: 12px;
+      height: 12px;
+      border: 3px solid var(--white);
+      border-radius: 50%;
+    }
+
+    .mark .stem,
+    .mark .stem:before,
+    .mark .stem:after {
+      position: absolute;
+      content: "";
+      width: 4px;
+      height: 24px;
+      top: 23px;
+      background: linear-gradient(180deg, var(--cyan), var(--blue));
+      border-radius: 9px;
+    }
+
+    .mark .stem { left: 25px; }
+    .mark .stem:before { left: -11px; transform: rotate(21deg); transform-origin: top center; }
+    .mark .stem:after { left: 11px; transform: rotate(-21deg); transform-origin: top center; }
+
+    h1 {
+      margin: 0;
+      font-size: 42px;
+      line-height: 1;
+      font-weight: 760;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--cyan);
+      font-size: 18px;
+      font-weight: 560;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .meta {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: rgba(15, 23, 42, 0.58);
+    }
+
+    .meta span {
+      display: block;
+      color: var(--slate);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .meta strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: 220px 180px 276px 512px;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0 10px 12px;
+    }
+
+    .page-row {
+      display: grid;
+      grid-template-columns: 220px 180px 276px 512px;
+      gap: 18px;
+      align-items: start;
+      padding: 18px 10px 30px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .page-info {
+      position: sticky;
+      top: 16px;
+      padding: 16px;
+      min-height: 128px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(8, 11, 18, 0.72);
+    }
+
+    .page-index {
+      color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .page-info h2 {
+      margin: 10px 0 8px;
+      font-size: 17px;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .page-info p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .frame-wrap {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px;
+      background: rgba(15, 23, 42, 0.4);
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.22);
+    }
+
+    .frame-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 2px 8px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .screen {
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 40% 0%, rgba(34, 211, 238, 0.1), transparent 30%),
+        linear-gradient(180deg, #09101b, #070a11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 60px var(--shadow);
+    }
+
+    .screen.mobile { width: 158px; height: 342px; }
+    .screen.tablet { width: 256px; height: 342px; }
+    .screen.desktop { width: 492px; height: 350px; }
+
+    .screen:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.45;
+    }
+
+    .screen-inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .desktop .screen-inner { padding: 16px; gap: 12px; }
+    .mobile .screen-inner { padding: 10px; gap: 8px; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 24px;
+    }
+
+    .mini-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 720;
+      letter-spacing: -0.01em;
+    }
+
+    .mini-mark {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      border-radius: 6px;
+      border: 1px solid rgba(34, 211, 238, 0.5);
+      background: radial-gradient(circle at 50% 18%, var(--white) 0 2px, transparent 3px),
+        linear-gradient(160deg, rgba(34, 211, 238, 0.2), rgba(59, 130, 246, 0.12));
+      position: relative;
+    }
+
+    .mini-mark:after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      bottom: 3px;
+      width: 2px;
+      height: 9px;
+      border-radius: 8px;
+      background: var(--cyan);
+      box-shadow: -5px 3px 0 var(--blue), 5px 3px 0 var(--cyan);
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9px;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 7px;
+      background: rgba(15, 23, 42, 0.55);
+      white-space: nowrap;
+    }
+
+    .pill.active {
+      color: var(--white);
+      border-color: rgba(34, 211, 238, 0.45);
+      background: rgba(34, 211, 238, 0.12);
+    }
+
+    .layout {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .desktop .layout.app { grid-template-columns: 88px 1fr; }
+    .tablet .layout.app { grid-template-columns: 72px 1fr; }
+    .mobile .layout.app { grid-template-columns: 1fr; }
+
+    .side {
+      border-right: 1px solid rgba(148, 163, 184, 0.16);
+      padding-right: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .mobile .side { display: none; }
+
+    .side .item {
+      height: 18px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.11);
+    }
+
+    .side .item.on {
+      background: rgba(34, 211, 238, 0.13);
+      border-color: rgba(34, 211, 238, 0.35);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 12px;
+      align-items: stretch;
+      height: 100%;
+    }
+
+    .tablet .hero-grid,
+    .mobile .hero-grid { grid-template-columns: 1fr; }
+
+    .headline {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .h {
+      font-size: 24px;
+      line-height: 0.96;
+      font-weight: 790;
+      letter-spacing: -0.035em;
+    }
+
+    .desktop .h { font-size: 36px; }
+    .mobile .h { font-size: 17px; line-height: 1.02; }
+
+    .copy {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .mobile .copy { font-size: 9px; }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .button {
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      background: rgba(34, 211, 238, 0.11);
+      color: var(--white);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 10px;
+      font-weight: 660;
+    }
+
+    .button.secondary {
+      border-color: var(--line);
+      background: rgba(15, 23, 42, 0.66);
+      color: var(--muted);
+    }
+
+    .flow-visual {
+      position: relative;
+      min-height: 120px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: radial-gradient(circle at 44% 48%, rgba(34, 211, 238, 0.28), transparent 28%),
+        rgba(15, 23, 42, 0.42);
+      overflow: hidden;
+    }
+
+    .flow-visual .node {
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(34, 211, 238, 0.75);
+      left: 42%;
+      top: 42%;
+      transform: translate(-50%, -50%);
+      background: rgba(8, 11, 18, 0.76);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.2);
+    }
+
+    .flow-visual .lane {
+      position: absolute;
+      height: 2px;
+      width: 34%;
+      left: 49%;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      border-radius: 999px;
+    }
+
+    .flow-visual .lane:nth-child(2) { top: 28%; }
+    .flow-visual .lane:nth-child(3) { top: 43%; }
+    .flow-visual .lane:nth-child(4) { top: 58%; }
+    .flow-visual .lane:nth-child(5) { top: 73%; }
+
+    .lane-card {
+      position: absolute;
+      right: 12px;
+      height: 20px;
+      width: 58px;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      border-radius: 7px;
+      background: rgba(8, 11, 18, 0.78);
+      color: var(--white);
+      font-size: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .lane-card.a { top: 21%; }
+    .lane-card.b { top: 36%; }
+    .lane-card.c { top: 51%; }
+    .lane-card.d { top: 66%; }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.58);
+      padding: 10px;
+      min-height: 0;
+    }
+
+    .mobile .panel { border-radius: 10px; padding: 8px; }
+
+    .panel-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .mobile .panel-title { font-size: 9px; }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--green);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 8px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 12px currentColor;
+    }
+
+    .input {
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      background: rgba(8, 11, 18, 0.78);
+      display: flex;
+      align-items: center;
+      padding: 0 9px;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .mobile .input { height: 26px; font-size: 8px; }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .desktop .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tablet .grid-3,
+    .mobile .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .stat {
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 10px;
+      padding: 8px;
+      background: rgba(8, 11, 18, 0.42);
+    }
+
+    .stat span {
+      display: block;
+      color: var(--slate);
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .mobile .stat strong { font-size: 12px; }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .row {
+      min-height: 28px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 9px;
+      background: rgba(8, 11, 18, 0.45);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 7px;
+      align-items: center;
+      padding: 6px 7px;
+    }
+
+    .mobile .row { min-height: 24px; padding: 5px; gap: 5px; }
+
+    .badge {
+      border: 1px solid rgba(34, 211, 238, 0.34);
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--cyan);
+      border-radius: 999px;
+      padding: 3px 6px;
+      font-size: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      white-space: nowrap;
+    }
+
+    .badge.amber {
+      border-color: rgba(245, 158, 11, 0.42);
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .badge.green {
+      border-color: rgba(16, 185, 129, 0.42);
+      color: var(--green);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .line {
+      height: 7px;
+      width: var(--w, 76%);
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+    }
+
+    .line.bright { background: rgba(34, 211, 238, 0.55); }
+    .line.amber { background: rgba(245, 158, 11, 0.62); }
+
+    .code {
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 8px;
+      background: rgba(2, 6, 23, 0.66);
+      color: #b6c7dc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 8px;
+      line-height: 1.45;
+      overflow: hidden;
+    }
+
+    .toggle-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .toggle {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 7px;
+      align-items: center;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.11);
+      padding-bottom: 6px;
+    }
+
+    .switch {
+      width: 22px;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.28);
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      position: relative;
+    }
+
+    .switch:after {
+      content: "";
+      position: absolute;
+      right: 2px;
+      top: 2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .chart {
+      height: 52px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      background:
+        linear-gradient(180deg, transparent 70%, rgba(34, 211, 238, 0.12)),
+        repeating-linear-gradient(90deg, transparent 0 12px, rgba(34, 211, 238, 0.12) 12px 13px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chart:after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 14px;
+      height: 24px;
+      border-bottom: 2px solid rgba(34, 211, 238, 0.75);
+      border-radius: 50%;
+      transform: skewX(-18deg);
+    }
+
+    .widget-preview {
+      display: grid;
+      gap: 7px;
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      background: rgba(8, 11, 18, 0.6);
+      border-radius: 12px;
+      padding: 9px;
+    }
+
+    .embed-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 7px;
+      align-items: center;
+      min-height: 30px;
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      border-radius: 9px;
+      padding: 6px;
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    .contract-map {
+      position: relative;
+      height: 110px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 12px;
+      background: radial-gradient(circle at 45% 50%, rgba(34, 211, 238, 0.2), transparent 30%),
+        rgba(8, 11, 18, 0.42);
+      overflow: hidden;
+    }
+
+    .mobile .contract-map { height: 78px; }
+
+    .contract-map .hub {
+      position: absolute;
+      top: 46%;
+      left: 40%;
+      width: 24px;
+      height: 24px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(34, 211, 238, 0.72);
+      background: rgba(8, 11, 18, 0.88);
+    }
+
+    .contract-map .out {
+      position: absolute;
+      left: 46%;
+      height: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      width: 40%;
+    }
+
+    .contract-map .out.a { top: 28%; }
+    .contract-map .out.b { top: 44%; }
+    .contract-map .out.c { top: 60%; }
+    .contract-map .out.d { top: 76%; }
+
+    .route-chip {
+      position: absolute;
+      right: 8px;
+      height: 16px;
+      width: 48px;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 6px;
+      background: rgba(8, 11, 18, 0.72);
+      display: grid;
+      place-items: center;
+      font-size: 7px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .route-chip.a { top: 20%; }
+    .route-chip.b { top: 36%; }
+    .route-chip.c { top: 52%; }
+    .route-chip.d { top: 68%; }
+
+    .mobile .hide-mobile { display: none; }
+    .tablet .desktop-only,
+    .mobile .desktop-only { display: none; }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="sheet-head">
+      <div class="brand-lockup">
+        <div class="mark"><i class="stem"></i></div>
+        <div>
+          <h1>AgentFount Webapp Contact Sheet</h1>
+          <p class="subtitle">All MVP product screens across mobile, tablet, and desktop</p>
+        </div>
+      </div>
+      <div class="meta-grid">
+        <div class="meta"><span>Domain</span><strong>agentfount.space</strong></div>
+        <div class="meta"><span>Beta</span><strong>Invite codes</strong></div>
+        <div class="meta"><span>Sources</span><strong>Web + RSS</strong></div>
+        <div class="meta"><span>Delivery</span><strong>RSS JSON MCP</strong></div>
+      </div>
+    </header>
+
+    <div class="legend">
+      <div>Page</div>
+      <div>Mobile 390</div>
+      <div>Tablet 768</div>
+      <div>Desktop 1440</div>
+    </div>
+
+    <section id="contact-sheet"></section>
+  </main>
+
+  <script>
+    const pages = [
+      { key: "landing", route: "/", title: "Landing", desc: "Public product entry with invite CTA and source-to-agent promise." },
+      { key: "public-builder", route: "/new", title: "AI Topic Feed Builder", desc: "Unauthenticated prompt-to-feed draft before activation." },
+      { key: "invite", route: "/invite", title: "Invite Activation", desc: "Invite code redemption and Clerk handoff." },
+      { key: "feed-preview", route: "/f/:slug", title: "Public Feed Preview", desc: "Human-readable feed page with RSS, JSON, NDJSON, and token state." },
+      { key: "embed", route: "/embed/:slug.html", title: "Widget Embed", desc: "Embeddable public feed surface for websites." },
+      { key: "dashboard", route: "/app", title: "Feed Dashboard", desc: "Authenticated operational home for feeds and health." },
+      { key: "create-feed", route: "/app/feeds/new", title: "Create Feed", desc: "Authenticated source and topic scaffolding workflow." },
+      { key: "overview", route: "/app/feeds/:id", title: "Feed Overview", desc: "Refresh status, preview items, receipts, and extraction health." },
+      { key: "rules", route: "/app/feeds/:id/rules", title: "Rules", desc: "Keyword, domain, metadata, and semantic filtering." },
+      { key: "delivery", route: "/app/feeds/:id/delivery", title: "Delivery", desc: "RSS, JSON, NDJSON, webhooks, MCP, and read tokens." },
+      { key: "bundles", route: "/app/bundles", title: "Bundles", desc: "Merged feed outputs and bundle freshness." },
+      { key: "api-keys", route: "/app/settings/api-keys", title: "API Keys", desc: "Scoped agent keys, MCP access, read tokens, and rotation." },
+      { key: "invites", route: "/app/invites", title: "Invite Admin", desc: "Issue, revoke, and observe beta invite codes." }
+    ];
+
+    const sizes = [
+      { key: "mobile", label: "390 x 844" },
+      { key: "tablet", label: "768 x 1024" },
+      { key: "desktop", label: "1440 x 1024" }
+    ];
+
+    function topbar(publicPage = false) {
+      return `
+        <div class="topbar">
+          <div class="mini-brand"><span class="mini-mark"></span><span>AgentFount</span></div>
+          <div class="nav-pills">
+            <span class="pill active">${publicPage ? "Invite beta" : "Healthy"}</span>
+            <span class="pill hide-mobile">${publicPage ? "Docs" : "v1.0"}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function side(active = 0) {
+      return `
+        <aside class="side">
+          ${["Dashboard", "Feeds", "Rules", "Delivery", "Keys", "Invites"].map((item, i) => `<div class="item ${i === active ? "on" : ""}" title="${item}"></div>`).join("")}
+        </aside>
+      `;
+    }
+
+    function flowVisual() {
+      return `
+        <div class="flow-visual">
+          <div class="node"></div>
+          <i class="lane"></i><i class="lane"></i><i class="lane"></i><i class="lane"></i>
+          <span class="lane-card a">RSS</span>
+          <span class="lane-card b">JSON</span>
+          <span class="lane-card c">NDJSON</span>
+          <span class="lane-card d">MCP</span>
+        </div>
+      `;
+    }
+
+    function contractMap() {
+      return `
+        <div class="contract-map">
+          <span class="hub"></span>
+          <i class="out a"></i><i class="out b"></i><i class="out c"></i><i class="out d"></i>
+          <span class="route-chip a">RSS</span>
+          <span class="route-chip b">JSON</span>
+          <span class="route-chip c">HOOK</span>
+          <span class="route-chip d">MCP</span>
+        </div>
+      `;
+    }
+
+    function stat(label, value, color = "") {
+      return `<div class="stat"><span>${label}</span><strong class="${color}">${value}</strong></div>`;
+    }
+
+    function item(title, badge = "Live", color = "green") {
+      return `
+        <div class="row">
+          <span class="dot" style="color:${color === "amber" ? "var(--amber)" : "var(--green)"}"></span>
+          <div><div class="line bright" style="--w:84%"></div><div class="line" style="--w:58%; margin-top:5px"></div></div>
+          <span class="badge ${color}">${badge}</span>
+        </div>
+      `;
+    }
+
+    function shell(content, size, app = false, active = 0) {
+      return `
+        ${topbar(!app)}
+        <div class="layout ${app ? "app" : ""}">
+          ${app ? side(active) : ""}
+          <div class="stack">${content}</div>
+        </div>
+      `;
+    }
+
+    function landing(size) {
+      return `
+        ${topbar(true)}
+        <div class="hero-grid">
+          <div class="headline">
+            <div class="eyebrow">Agent-ready feeds</div>
+            <div class="h">Turn sources into contracts agents can trust.</div>
+            <div class="copy">Websites, RSS, and topics become RSS, JSON, NDJSON, webhooks, and MCP resources.</div>
+            <div class="cta-row"><span class="button">Request invite</span><span class="button secondary">View demo</span></div>
+          </div>
+          ${flowVisual()}
+        </div>
+      `;
+    }
+
+    function publicBuilder(size) {
+      return shell(`
+        <div class="panel">
+          <div class="panel-title"><span>AI Topic Feed Builder</span><span class="badge">Draft</span></div>
+          <div class="input">Watch NVIDIA NIM embedding model updates</div>
+          <div class="grid-3" style="margin-top:8px">
+            ${stat("Sources", "5")}
+            ${stat("Cadence", "15m")}
+            ${stat("Outputs", "4")}
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>Proposed contract</span><span class="status"><i class="dot"></i>Ready</span></div>
+          ${contractMap()}
+        </div>
+      `, size, false);
+    }
+
+    function invite(size) {
+      return shell(`
+        <div class="panel" style="margin:auto; width: min(100%, 280px)">
+          <div class="panel-title"><span>Activate beta access</span><span class="badge amber">Invite</span></div>
+          <div class="input">AF-2026-FOUNT-7K42</div>
+          <div class="grid-2" style="margin-top:8px">
+            <div class="button">Continue</div>
+            <div class="button secondary">Use Clerk</div>
+          </div>
+          <div class="copy" style="margin-top:10px">Individual accounts only. Teams are deferred until beta proof.</div>
+        </div>
+      `, size, false);
+    }
+
+    function feedPreview(size) {
+      return shell(`
+        <div class="panel">
+          <div class="panel-title"><span>Tech News Feed</span><span class="badge green">Public</span></div>
+          <div class="grid-3">
+            ${stat("RSS", "xml")}
+            ${stat("JSON", "feed")}
+            ${stat("Replay", "ndjson")}
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>Latest updates</span><span class="status"><i class="dot"></i>Fresh</span></div>
+          <div class="list">${item("A", "Trace")}${item("B", "Pinned")}${item("C", "Token", "amber")}</div>
+        </div>
+      `, size, false);
+    }
+
+    function embed(size) {
+      return shell(`
+        <div class="widget-preview">
+          <div class="panel-title"><span>Market Intelligence</span><span class="badge">Widget</span></div>
+          ${["NIM support matrix changed", "Embedding model latency improved", "New source matched semantic rule"].map((t, i) => `
+            <div class="embed-card">
+              <div><div class="line bright" style="--w:${84 - i * 10}%"></div><div class="line" style="--w:${58 - i * 6}%; margin-top:5px"></div></div>
+              <span class="badge ${i === 1 ? "amber" : ""}">${i === 1 ? "Diff" : "New"}</span>
+            </div>
+          `).join("")}
+        </div>
+        <div class="code hide-mobile">&lt;iframe src="/embed/nim-feed.html"&gt;&lt;/iframe&gt;</div>
+      `, size, false);
+    }
+
+    function dashboard(size) {
+      return shell(`
+        <div class="grid-3">
+          ${stat("Feeds", "08")}
+          ${stat("Refresh OK", "47.2%")}
+          ${stat("Deliveries", "1.8k")}
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>Feed health</span><span class="button">New feed</span></div>
+          <div class="list">${item("A", "Live")}${item("B", "Queued", "amber")}${item("C", "MCP")}</div>
+        </div>
+      `, size, true, 0);
+    }
+
+    function createFeed(size) {
+      return shell(`
+        <div class="panel">
+          <div class="panel-title"><span>Create agent feed</span><span class="badge">Scaffold</span></div>
+          <div class="input">Track pricing, docs, and release changes</div>
+          <div class="input">https://build.nvidia.com/nvidia</div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>Draft outputs</span><span class="status"><i class="dot"></i>Approved</span></div>
+          ${contractMap()}
+        </div>
+      `, size, true, 1);
+    }
+
+    function overview(size) {
+      return shell(`
+        <div class="grid-3">
+          ${stat("Items", "100")}
+          ${stat("Last run", "6m")}
+          ${stat("Confidence", "82.4")}
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>Refresh run</span><span class="badge green">Healthy</span></div>
+          <div class="chart"></div>
+        </div>
+        <div class="panel hide-mobile">
+          <div class="panel-title"><span>Receipts</span><span class="badge amber">Signed</span></div>
+          <div class="list">${item("A", "Trace")}${item("B", "Hash")}</div>
+        </div>
+      `, size, true, 1);
+    }
+
+    function rules(size) {
+      return shell(`
+        <div class="panel">
+          <div class="panel-title"><span>Semantic rules</span><span class="badge">NIM</span></div>
+          <div class="toggle-list">
+            <div class="toggle"><span class="switch"></span><div><div class="line bright" style="--w:78%"></div><div class="line" style="--w:42%; margin-top:5px"></div></div><span class="badge green">Include</span></div>
+            <div class="toggle"><span class="switch"></span><div><div class="line amber" style="--w:64%"></div><div class="line" style="--w:36%; margin-top:5px"></div></div><span class="badge amber">Exclude</span></div>
+            <div class="toggle"><span class="switch"></span><div><div class="line bright" style="--w:58%"></div><div class="line" style="--w:48%; margin-top:5px"></div></div><span class="badge">Domain</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>Why matched</span><span class="status"><i class="dot"></i>Explainable</span></div>
+          <div class="code">score 0.842<br>source: docs<br>rule: semantic include<br>receipt: verified</div>
+        </div>
+      `, size, true, 2);
+    }
+
+    function delivery(size) {
+      return shell(`
+        <div class="panel">
+          <div class="panel-title"><span>Delivery profile</span><span class="badge green">Published</span></div>
+          ${contractMap()}
+        </div>
+        <div class="grid-3">
+          ${stat("RSS", "public")}
+          ${stat("Token", "private")}
+          ${stat("MCP", "beta")}
+        </div>
+        <div class="code hide-mobile">curl /api/v1/feeds/nim/items<br>Authorization: Bearer af_sk_live...</div>
+      `, size, true, 3);
+    }
+
+    function bundles(size) {
+      return shell(`
+        <div class="panel">
+          <div class="panel-title"><span>Bundle builder</span><span class="button">Merge feeds</span></div>
+          <div class="list">${item("A", "NIM")}${item("B", "Cloudflare")}${item("C", "RSS.app")}</div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>Merged output</span><span class="badge">Bundle</span></div>
+          ${contractMap()}
+        </div>
+      `, size, true, 1);
+    }
+
+    function apiKeys(size) {
+      return shell(`
+        <div class="panel">
+          <div class="panel-title"><span>Agent keys</span><span class="button">Create key</span></div>
+          <div class="list">${item("A", "MCP")}${item("B", "Read")}${item("C", "Hook", "amber")}</div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>Scopes</span><span class="badge">Least privilege</span></div>
+          <div class="toggle-list">
+            <div class="toggle"><span class="switch"></span><div class="line bright"></div><span class="badge">query</span></div>
+            <div class="toggle"><span class="switch"></span><div class="line"></div><span class="badge">refresh</span></div>
+          </div>
+        </div>
+      `, size, true, 4);
+    }
+
+    function invites(size) {
+      return shell(`
+        <div class="grid-3">
+          ${stat("Issued", "42")}
+          ${stat("Redeemed", "17")}
+          ${stat("Active", "09")}
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>Invite codes</span><span class="button">Issue code</span></div>
+          <div class="list">${item("A", "Unused", "amber")}${item("B", "Redeemed")}${item("C", "Revoked", "amber")}</div>
+        </div>
+      `, size, true, 5);
+    }
+
+    const renderers = {
+      landing,
+      "public-builder": publicBuilder,
+      invite,
+      "feed-preview": feedPreview,
+      embed,
+      dashboard,
+      "create-feed": createFeed,
+      overview,
+      rules,
+      delivery,
+      bundles,
+      "api-keys": apiKeys,
+      invites
+    };
+
+    function screen(page, size) {
+      return `
+        <div class="frame-wrap">
+          <div class="frame-label"><span>${size.key}</span><span>${size.label}</span></div>
+          <div class="screen ${size.key}">
+            <div class="screen-inner">${renderers[page.key](size.key)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById("contact-sheet").innerHTML = pages.map((page, index) => `
+      <article class="page-row">
+        <div class="page-info">
+          <div class="page-index">${String(index + 1).padStart(2, "0")} ${page.route}</div>
+          <h2>${page.title}</h2>
+          <p>${page.desc}</p>
+        </div>
+        ${sizes.map(size => screen(page, size)).join("")}
+      </article>
+    `).join("");
+  </script>
+</body>
+</html>
