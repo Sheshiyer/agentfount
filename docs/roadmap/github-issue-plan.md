@@ -94,6 +94,13 @@ Evidence:
 
 Focus: UI, backend, AI, delivery, and auth swarms on isolated branches/worktrees.
 
+Gate status: expanded by `AF-020` into an MVP beta readiness scorecard.
+
+Scorecard:
+
+- `docs/roadmap/mvp-beta-readiness-scorecard.md`
+- https://github.com/Sheshiyer/agentfount/issues/22
+
 ### Wave 3 - Integration and first beta loop
 
 Focus: end-to-end feed creation, first refresh, public outputs, and invite activation.
@@ -126,6 +133,21 @@ Focus: security, observability, rate limits, docs, beta launch operations, and g
 | AF-017 | Add testing, fixtures, browser checks, and CI baseline | p3 | w3 | qa | Validation | AF-006, AF-009, AF-013 |
 | AF-018 | Add observability, receipts, logs, and beta admin operations | p3 | w4 | ops | Cloud/backend | AF-013, AF-014, AF-017 |
 | AF-019 | Build launch/business system: positioning, invite ops, beta funnel, docs | p3 | w4 | business | Growth/ops | AF-000, AF-007 |
+| AF-020 | Define MVP beta readiness scorecard and release gate | p2 | w2 | planning | Planner | AF-001, AF-002, AF-003, AF-004, AF-005, AF-006 |
+| AF-021 | Implement Clerk runtime, invite redemption, and draft activation | p2 | w2 | auth | Cloud/backend | AF-004, AF-006, AF-007, AF-008 |
+| AF-022 | Build D1 repository layer and beta limit enforcement | p2 | w2 | backend | Cloud/backend | AF-002, AF-006, AF-008 |
+| AF-023 | Add queue job schemas, idempotency keys, and local queue fixtures | p2 | w2 | backend | Cloud/backend | AF-001, AF-002, AF-006, AF-009, AF-013 |
+| AF-024 | Implement FeedCoordinator locking, backoff, and rebuild ordering | p2 | w2 | infra | Cloud/backend | AF-006, AF-009, AF-013, AF-023 |
+| AF-025 | Persist public scaffold drafts and hand off to invite activation | p2 | w2 | frontend | UI/app | AF-007, AF-011, AF-021 |
+| AF-026 | Build source discovery fixture corpus and extraction eval cases | p2 | w2 | qa | Validation | AF-003, AF-009, AF-010, AF-017 |
+| AF-027 | Implement receipt ledger for extraction, transform, and delivery proof | p2 | w2 | ops | Cloud/backend | AF-003, AF-009, AF-013, AF-014, AF-018 |
+| AF-028 | Add NIM embedding model evaluation and selection harness | p2 | w2 | ai | AI platform | AF-005, AF-012 |
+| AF-029 | Implement API keys, read tokens, and private feed enforcement | p2 | w2 | delivery | Cloud/backend | AF-004, AF-013, AF-015, AF-021 |
+| AF-030 | Add security regressions for auth, private feeds, webhooks, and MCP scopes | p2 | w3 | qa | Validation | AF-014, AF-015, AF-017, AF-021, AF-029 |
+| AF-031 | Build embeddable widget routes and cache contract | p2 | w3 | delivery | UI/app | AF-003, AF-013, AF-016, AF-029 |
+| AF-032 | Implement human-readable public feed preview route | p2 | w3 | frontend | UI/app | AF-013, AF-016, AF-029 |
+| AF-033 | Add beta rate limiting, abuse controls, and usage caps | p3 | w4 | ops | Cloud/backend | AF-011, AF-013, AF-018, AF-022 |
+| AF-034 | Add Cloudflare deployment pipeline and environment validation gates | p3 | w4 | infra | Cloud/backend | AF-006, AF-017, AF-018 |
 
 ## Created GitHub Issues
 
@@ -153,6 +175,21 @@ Repository: `https://github.com/Sheshiyer/agentfount`
 | AF-017 | https://github.com/Sheshiyer/agentfount/issues/18 |
 | AF-018 | https://github.com/Sheshiyer/agentfount/issues/19 |
 | AF-019 | https://github.com/Sheshiyer/agentfount/issues/20 |
+| AF-020 | https://github.com/Sheshiyer/agentfount/issues/22 |
+| AF-021 | https://github.com/Sheshiyer/agentfount/issues/23 |
+| AF-022 | https://github.com/Sheshiyer/agentfount/issues/24 |
+| AF-023 | https://github.com/Sheshiyer/agentfount/issues/25 |
+| AF-024 | https://github.com/Sheshiyer/agentfount/issues/26 |
+| AF-025 | https://github.com/Sheshiyer/agentfount/issues/27 |
+| AF-026 | https://github.com/Sheshiyer/agentfount/issues/28 |
+| AF-027 | https://github.com/Sheshiyer/agentfount/issues/29 |
+| AF-028 | https://github.com/Sheshiyer/agentfount/issues/30 |
+| AF-029 | https://github.com/Sheshiyer/agentfount/issues/31 |
+| AF-030 | https://github.com/Sheshiyer/agentfount/issues/32 |
+| AF-031 | https://github.com/Sheshiyer/agentfount/issues/33 |
+| AF-032 | https://github.com/Sheshiyer/agentfount/issues/34 |
+| AF-033 | https://github.com/Sheshiyer/agentfount/issues/35 |
+| AF-034 | https://github.com/Sheshiyer/agentfount/issues/36 |
 
 ## Shared File Lock Zones
 
