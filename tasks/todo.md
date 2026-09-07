@@ -67,11 +67,52 @@
   - [x] Add repeatable contract validation script.
   - [x] Verify `npm run verify:contracts`, SQLite migration parse, and `npm run build`.
   - [x] Commit, push, and close GitHub Phase 1 issues.
+- [ ] Execute Wave 2 issue `AF-006`: Cloudflare Worker + React Router foundation.
+  - [x] Confirm GitHub issue #7 scope, branch, dependencies, and allowed edit surface.
+  - [x] Load Cloudflare Wrangler/Workers guidance and verify current Wrangler schema.
+  - [x] Add `wrangler.jsonc` with Worker static assets, observability, cron, Durable Object, D1, KV, R2, Queue, Vectorize, Browser Rendering, and beta env bindings.
+  - [x] Add Worker entry with smoke API, health, scheduled, queue, and Durable Object exports only.
+  - [x] Add React Router app shell without implementing dashboard business logic.
+  - [x] Generate Worker environment types with `wrangler types`.
+  - [x] Document env binding contract and local commands.
+  - [x] Verify `npm run build`, `npm run verify:contracts`, `wrangler types --check`, and local Worker smoke routes.
+  - [x] Commit, push branch, and update GitHub issue #7 with evidence.
 - [ ] Lock MVP scope after user review.
 - [ ] Scaffold application.
 - [ ] Implement ingestion, enrichment, retrieval, RSS/API/MCP-style delivery, dashboard, and embeds.
 - [ ] Verify with tests, local runtime checks, and browser checks.
+  - [x] Run local preview/config validation for AF-006 Worker foundation on 2026-06-05.
+    - [x] Verify generated Worker types, contracts, build, smoke script, deploy dry-run, startup profile, and D1 migration parse.
+    - [x] Start local Worker/Vite preview server and test API/Worker/SPA/reserved routes.
+    - [x] Fix and verify local scheduled-handler preview routing.
+    - [x] Browser-preview desktop, tablet, and mobile viewport states with console/network checks.
+    - [x] Document evidence and any caveats.
 - [ ] Add review/results section.
+
+### Review Results - 2026-06-05 Local Preview And Config Test
+
+- Preview server is running at `http://127.0.0.1:8787/` with the Cloudflare Vite runtime.
+- `npm run types:worker:check` passed with `worker-configuration.d.ts` up to date.
+- `npm run verify:contracts` passed: 13 files, 21 tables, 5 JSON samples.
+- `sqlite3 :memory: < migrations/0001_initial.sql` passed.
+- `npm run build` passed. The known parent-vault `astro/tsconfigs/strict` warning remains, but the local TypeScript and Cloudflare Vite builds complete.
+- `npm run smoke:worker` passed for `/healthz`, `/api/v1/_smoke`, `/api/v1/_smoke/feed-coordinator`, and `/`.
+- Live route tests passed for `/healthz`, `/api/v1/_smoke`, `/api/v1/_smoke/feed-coordinator`, reserved `/api/v1/feeds`, `/webhooks/clerk`, `/mcp/resources`, `/`, `/invite`, and `/brand/hero-atmosphere.png`.
+- Scheduled preview routing initially fell through to static assets; fixed by adding `/__scheduled` to Worker-first routing and implementing a scheduled smoke endpoint that records `scheduled_tick`.
+- `GET /__scheduled?cron=*/15%20*%20*%20*%20*` now returns JSON `ok: true` on both the Vite preview runtime and `wrangler dev --test-scheduled`.
+- Browser preview passed at 1440x1000, 768x1024, and 390x844. Console result: 0 errors, 0 warnings. Network result: no failed non-static requests. Invite navigation to `/#invite` works.
+- `npx wrangler deploy --dry-run` passed and listed D1, KV, R2, Queue, Vectorize, Browser Run, Durable Object, Assets, and env var bindings.
+- `npx wrangler check startup` passed. It is an alpha command and generates a local CPU profile that was removed after verification.
+- Caveat: Cloudflare reports Vectorize Index bindings are not supported in local development unless configured with `remote: true`; this is expected and does not block AF-006 smoke routes because the Worker does not call Vectorize yet.
+
+### Review Results - AF-006 Cloudflare Worker Foundation
+
+- `npm run types:worker` passed and generated `worker-configuration.d.ts` from `wrangler.jsonc`.
+- `npm run types:worker:check` passed with generated types up to date.
+- `npm run verify:contracts` passed: 13 files, 21 tables, 5 JSON samples.
+- `npm run build` passed through TypeScript and Cloudflare Vite builds. The known parent-vault `astro/tsconfigs/strict` warning still appears, but the local build completes.
+- `npm run smoke:worker` passed against `http://127.0.0.1:8787` for `/healthz`, `/api/v1/_smoke`, `/api/v1/_smoke/feed-coordinator`, and `/`.
+- `npx wrangler deploy --dry-run` passed using the generated `dist/agentfount/wrangler.json` deploy config and confirmed the expected D1, KV, R2, Queue, Vectorize, Browser Run, Durable Object, Assets, and var bindings.
 
 ### Product Thesis
 Build a public beta SaaS inspired by rss.app, but differentiated around agent-ready information delivery:
